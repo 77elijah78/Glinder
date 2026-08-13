@@ -1,0 +1,100 @@
+import { Dimensions, StyleSheet } from "react-native";
+
+const { width, height } = Dimensions.get("window");
+
+export const styles = StyleSheet.create({
+  mainContainer: {
+    flex: 1,
+    width: "100%",
+    height: "100%",
+    backgroundColor: "#121816",
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+  },
+  bottomSheetTitle: {
+    fontWeight: "thin",
+    fontSize: 17,
+    alignSelf: "flex-start",
+    color: "gray",
+    marginLeft: 15,
+  },
+  bottomSheetTextInput: {
+    borderColor: "#000",
+    borderWidth: 1,
+    width: "100%",
+    borderRadius: 15,
+    paddingLeft: 20,
+    marginVertical: "2%",
+    color: "#000",
+  },
+  bottomSheetDropDown: {
+    width: "100%",
+    borderColor: "#000",
+    height: 50,
+    padding: 10,
+    borderWidth: 1,
+    borderRadius: 15,
+    paddingLeft: 20,
+    marginVertical: "2%",
+  },
+  bottomSheetDropDownContainer: {
+    width: "100%",
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  bottomSheetButtonContainer: {
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  bottomSheetButton: {
+    borderRadius: 15,
+    marginVertical: "5%",
+    width: "40%",
+    backgroundColor: "white",
+    borderWidth: 1,
+    borderColor: "red",
+    alignItems: "center",
+    height: height * 0.05,
+    justifyContent: "center",
+    elevation: 5,
+  },
+  headerContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: height * 0.01,
+    paddingHorizontal: 15,
+  },
+  headerButton: {
+    width: 50,
+    height: 50,
+    borderRadius: 15,
+    alignSelf: "flex-start",
+    borderColor: "#fff",
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  headerTitle: {
+    fontWeight: "bold",
+    fontSize: 20,
+    color: "#fff",
+  },
+  errModalContainer: {
+    flex: 1,
+    justifyContent: "flex-end",
+  },
+  errText: {
+    fontSize: 16,
+    marginBottom: 10,
+    color: "#fff",
+  },
+  errViewContainer: {
+    backgroundColor: "green",
+    padding: 20,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+  },
+});
