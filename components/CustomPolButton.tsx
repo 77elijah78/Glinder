@@ -1,4 +1,5 @@
 import { ButtonProps } from "@/types/type";
+import { colors } from "@/theme/colors";
 import React, { useEffect, useState } from "react";
 import {
   Image,
@@ -33,13 +34,16 @@ const PolButtonView = ({
   }
   return (
     <View
-      style={{
-        width: width * 0.44,
-        height: height * 0.22,
-        borderRadius: 40,
-        backgroundColor: "#1B2421",
-        padding: width * 0.04,
-      }}
+      style={[
+        {
+          width: width * 0.44,
+          height: height * 0.22,
+          borderRadius: 40,
+          backgroundColor: colors.background.card,
+          padding: width * 0.04,
+        },
+        props.style,
+      ]}
     >
       <TouchableOpacity
         style={{
@@ -75,7 +79,7 @@ const PolButtonView = ({
                 justifyContent: "center",
                 alignContent: "center",
                 textAlign: "center",
-                color: dimmer ? "#ffffffff" : "rgba(207, 188, 188, 1)",
+                color: dimmer ? colors.text.onAccent : colors.text.inactive,
               }}
               numberOfLines={1}
               adjustsFontSizeToFit={true}
@@ -95,8 +99,8 @@ const PolButtonView = ({
       >
         <CustomSwitch
           active={active}
-          activeColor="#4CD964"
-          inActiveColor="#FE1F5E"
+          activeColor={colors.accent.switchActive}
+          inActiveColor={colors.accent.switchInactive}
           onToggle={onToggle}
           style={{
             alignSelf: "flex-end",

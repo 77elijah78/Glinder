@@ -1,4 +1,5 @@
 import { ButtonProps } from "@/types/type";
+import { colors } from "@/theme/colors";
 import { Text, TextStyle, TouchableOpacity, ViewStyle } from "react-native";
 
 const getBgVariantStyle = (
@@ -7,29 +8,29 @@ const getBgVariantStyle = (
   switch (variant) {
     case 'secondary':
       return {
-        backgroundColor: '#6b7280', // bg-gray-500
+        backgroundColor: colors.accent.danger,
       };
 
     case 'danger':
       return {
-        backgroundColor: '#ef4444', // bg-red-500
+        backgroundColor: colors.accent.danger,
       };
 
     case 'success':
       return {
-        backgroundColor: '#22c55e', // bg-green-500
+        backgroundColor: colors.accent.success,
       };
 
     case 'outline':
       return {
         backgroundColor: 'transparent',
-        borderColor: '#d4d4d8', // border-neutral-300
+        borderColor: colors.border.unfocused,
         borderWidth: 0.5,
       };
 
     default:
       return {
-        backgroundColor: '#0286ff',
+        backgroundColor: colors.accent.mode,
       };
   }
 };
@@ -40,27 +41,27 @@ const getTextVariantStyle = (
   switch (variant) {
     case 'primary':
       return {
-        color: '#000000', // text-black
+        color: colors.text.inverse,
       };
 
     case 'secondary':
       return {
-        color: '#f3f4f6', // text-gray-100
+        color: colors.text.primary,
       };
 
     case 'danger':
       return {
-        color: '#ef4444', // text-red-100
+        color: colors.accent.danger,
       };
 
     case 'success':
       return {
-        color: '#dcfce7', // text-green-100
+        color: colors.text.onAccent,
       };
 
     default:
       return {
-        color: '#ffffff', // text-white
+        color: colors.text.primary,
       };
   }
 };
@@ -83,7 +84,7 @@ const CustomButton = ({
       flexDirection: "row",
       justifyContent: "center",
       alignItems: "center",
-      shadowColor: "rgba(163,163,163,0.7)",
+      shadowColor: colors.shadow.button,
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 1,
       shadowRadius: 6,
@@ -96,7 +97,7 @@ const CustomButton = ({
       style={[{
     fontSize: 18, 
     fontWeight: '700', 
-    color: '#030712', 
+    color: colors.text.inverse, 
   }, getTextVariantStyle(textVariant)]}
     >
       {title}

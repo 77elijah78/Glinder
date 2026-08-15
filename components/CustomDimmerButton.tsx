@@ -1,4 +1,5 @@
 import { DimmerProps } from "@/types/type";
+import { colors } from "@/theme/colors";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import CustomDimmerSlider from "./CustomDimmerSlider";
 
@@ -37,10 +38,10 @@ export const CustomDimmerButton = ({
 const styles = StyleSheet.create({
   container: {
     borderRadius: 40,
-    backgroundColor: "#1B2421",
+    backgroundColor: colors.background.card,
     overflow: "hidden",
     elevation: 5,
-    shadowColor: "#000",
+    shadowColor: colors.shadow.card,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.22,
     shadowRadius: 8,
