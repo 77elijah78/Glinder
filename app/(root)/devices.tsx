@@ -8,8 +8,8 @@ import { icons } from "@/constants";
 import { useAppSelector } from "@/hooks/reduxHooks";
 import { useDevices } from "@/hooks/useDevices";
 import { setDimmerValue } from "@/redux/slices.ts/dimmerSlice";
+import { colors, styles } from "@/theme/styles";
 import WebSocketService from "@/services/SocketManager";
-import { styles } from "@/theme/styles";
 import {
   BottomSheetModal,
   BottomSheetModalProvider,
@@ -178,7 +178,7 @@ const Devices = ({ route }: { route: any }) => {
               <BottomSheetTextInput
                 style={styles.bottomSheetTextInput}
                 placeholder="Name"
-                placeholderTextColor={"#000"}
+                placeholderTextColor={colors.text.inverse}
                 onChangeText={setUpdatedName}
                 value={updatedName}
               />
@@ -186,7 +186,7 @@ const Devices = ({ route }: { route: any }) => {
               <BottomSheetTextInput
                 style={styles.bottomSheetTextInput}
                 placeholder="Id"
-                placeholderTextColor={"#000"}
+                placeholderTextColor={colors.text.inverse}
                 keyboardType="numeric"
                 onChangeText={setUpdatedId}
                 value={updatedId}
@@ -244,7 +244,7 @@ const Devices = ({ route }: { route: any }) => {
                 <CustomButton
                   style={[
                     styles.bottomSheetButton,
-                    { backgroundColor: "#64B666", borderColor: "#64B666" },
+                    { backgroundColor: colors.accent.primary, borderColor: colors.accent.primary },
                   ]}
                   title={"Save"}
                   onPress={() => {
@@ -281,7 +281,7 @@ const Devices = ({ route }: { route: any }) => {
               <BottomSheetTextInput
                 style={styles.bottomSheetTextInput}
                 placeholder="Name"
-                placeholderTextColor={"#000"}
+                placeholderTextColor={colors.text.inverse}
                 onChangeText={(value: any) => {
                   setForm({ ...form, name: value });
                 }}
@@ -292,7 +292,7 @@ const Devices = ({ route }: { route: any }) => {
               <BottomSheetTextInput
                 style={styles.bottomSheetTextInput}
                 placeholder="Id"
-                placeholderTextColor={"#000"}
+                placeholderTextColor={colors.text.inverse}
                 keyboardType="numeric"
                 onChangeText={(value: any) => {
                   setForm({ ...form, devicesId: value });
@@ -352,7 +352,7 @@ const Devices = ({ route }: { route: any }) => {
               <CustomButton
                 style={[
                   styles.bottomSheetButton,
-                  { backgroundColor: "#64B666", borderColor: "#64B666" },
+                  { backgroundColor: colors.accent.primary, borderColor: colors.accent.primary },
                 ]}
                 title={"Add"}
                 onPress={() => {

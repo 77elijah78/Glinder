@@ -5,7 +5,7 @@ import CustomHomeButton from "@/components/CustomHomeButton";
 import { icons, images } from "@/constants";
 import { getButtons } from "@/database/getQueries";
 import { useEvents } from "@/hooks/useEvents";
-import { styles } from "@/theme/styles";
+import { colors, styles } from "@/theme/styles";
 import type { Button } from "@/types/type";
 import {
   BottomSheetModal,
@@ -174,12 +174,12 @@ const Events = () => {
               style={{
                 flex: 1,
                 padding: 36,
-                backgroundColor: "#fff",
+                backgroundColor: colors.background.input,
               }}
             >
               <Text style={styles.bottomSheetTitle}>Event name: </Text>
               <BottomSheetTextInput
-              placeholderTextColor={"gray"}
+              placeholderTextColor={colors.text.secondary}
                 style={styles.bottomSheetTextInput}
                 onChangeText={(value) => {
                   setEventN({
@@ -191,7 +191,7 @@ const Events = () => {
               />
               <Text style={styles.bottomSheetTitle}>Event ID: </Text>
               <BottomSheetTextInput
-              placeholderTextColor={"gray"}
+              placeholderTextColor={colors.text.secondary}
                 style={styles.bottomSheetTextInput}
                 onChangeText={(value) => {
                   setEventN({
@@ -205,7 +205,7 @@ const Events = () => {
               <MultiSelect
                 data={buttons}
                 placeholder="Select On Pols"
-                placeholderStyle={{ color: "gray" }}
+                placeholderStyle={{ color: colors.text.secondary }}
                 onChange={(item: any) => {
                   setSelectedOnButtons(item);
                 }}
@@ -221,7 +221,7 @@ const Events = () => {
                 itemContainerStyle={{
                   width: "100%",
                   padding: 10,
-                  backgroundColor: "gray",
+                  backgroundColor: colors.background.card,
                   borderRadius: 15,
                   marginVertical: 5,
                   flexDirection: "row",
@@ -238,7 +238,7 @@ const Events = () => {
                       style={{
                         width: "60%",
                         fontSize: 14,
-                        color: "#000000",
+                        color: colors.text.inverse,
                       }}
                     >
                       Room : {item.roomName}
@@ -254,7 +254,7 @@ const Events = () => {
               <MultiSelect
                 data={buttons}
                 placeholder="Select Off Pols"
-                placeholderStyle={{ color: "gray" }}
+                placeholderStyle={{ color: colors.text.secondary }}
                 onChange={(item: any) => {
                   setSelectedOffButtons(item);
                 }}
@@ -270,7 +270,7 @@ const Events = () => {
                 itemContainerStyle={{
                   width: "100%",
                   padding: 10,
-                  backgroundColor: "gray",
+                  backgroundColor: colors.background.card,
                   borderRadius: 15,
                   marginVertical: 5,
                   flexDirection: "row",
@@ -287,7 +287,7 @@ const Events = () => {
                       style={{
                         width: "60%",
                         fontSize: 14,
-                        color: "#000000",
+                        color: colors.text.inverse,
                       }}
                     >
                       Room : {item.roomName}
@@ -303,7 +303,7 @@ const Events = () => {
                 style={styles.bottomSheetTextInput}
                 placeholder="Change Delay"
                 keyboardType="numeric"
-                placeholderTextColor={"gray"}
+                placeholderTextColor={colors.text.secondary}
                 onChange={(value) => {
                   setDelayTime(Number(value));
                 }}
@@ -339,8 +339,8 @@ const Events = () => {
                 style={[
                   styles.bottomSheetButton,
                   {
-                    backgroundColor: "#64B666",
-                    borderColor: "#64B666",
+                    backgroundColor: colors.accent.primary,
+                    borderColor: colors.accent.primary,
                     width: "100%",
                   },
                 ]}

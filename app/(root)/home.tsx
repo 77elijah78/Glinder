@@ -2,6 +2,7 @@ import CustomButton from "@/components/CustomButton";
 import CustomHomeButton from "@/components/CustomHomeButton";
 import CustomRoomButton from "@/components/CustomRoomButton";
 import { config } from "@/config";
+import { colors, styles } from "@/theme/styles";
 import { icons, images } from "@/constants";
 import { deleteAllButtonsRoom, deleteRoom } from "@/database/deleteQueries";
 import {
@@ -311,7 +312,7 @@ const Home = () => {
       <BottomSheetModalProvider>
         <SafeAreaView
           style={{
-            backgroundColor: "#121816",
+            backgroundColor: colors.background.primary,
             flex: 1,
             paddingHorizontal: 15,
           }}
@@ -337,7 +338,7 @@ const Home = () => {
                   style={{
                     fontSize: 20,
                     fontWeight: "bold",
-                    color: "#fff",
+                    color: colors.text.primary,
                   }}
                 >
                   Hello Reza{" "}
@@ -348,7 +349,7 @@ const Home = () => {
                     fontSize: 12,
                     marginTop: 5,
                     fontWeight: "light",
-                    color: "#8d8d8dff",
+                    color: colors.text.disabled,
                   }}
                   onPress={() => {
                     setDeviceCount();
@@ -372,7 +373,7 @@ const Home = () => {
                   >
                     <Text
                       style={{
-                        color: "green",
+                        color: colors.accent.success,
                         marginRight: 10,
                       }}
                     >
@@ -398,7 +399,7 @@ const Home = () => {
                 elevation: 5,
                 alignSelf: "center",
                 overflow: "hidden",
-                backgroundColor: "#1B2421",
+                backgroundColor: colors.background.card,
                 marginTop: 20,
                 paddingHorizontal: 20,
               }}
@@ -420,7 +421,7 @@ const Home = () => {
                   <Text
                     style={{
                       marginTop: 20,
-                      color: "#fff",
+                      color: colors.text.primary,
                       fontSize: 20,
                       marginHorizontal: 10,
                     }}
@@ -429,7 +430,7 @@ const Home = () => {
                   </Text>
                   <Text
                     style={{
-                      color: "#fff",
+                      color: colors.text.primary,
                       fontSize: 20,
                       marginHorizontal: 10,
                     }}
@@ -440,7 +441,7 @@ const Home = () => {
                 </View>
                 <Text
                   style={{
-                    color: "#fff",
+                    color: colors.text.primary,
                     fontSize: 35,
                     marginTop: 30,
                   }}
@@ -466,7 +467,7 @@ const Home = () => {
                   >
                     <Text
                       style={{
-                        color: "#fff",
+                        color: colors.text.primary,
                         fontSize: 15,
                         marginVertical: 8,
                       }}
@@ -475,7 +476,7 @@ const Home = () => {
                     </Text>
                     <Text
                       style={{
-                        color: "#727272ff",
+                        color: colors.text.tertiary,
                         fontSize: 15,
                       }}
                     >
@@ -492,7 +493,7 @@ const Home = () => {
                   >
                     <Text
                       style={{
-                        color: "#fff",
+                        color: colors.text.primary,
                         fontSize: 15,
                         marginVertical: 8,
                       }}
@@ -501,7 +502,7 @@ const Home = () => {
                     </Text>
                     <Text
                       style={{
-                        color: "#727272ff",
+                        color: colors.text.tertiary,
                         fontSize: 15,
                       }}
                     >
@@ -518,7 +519,7 @@ const Home = () => {
                   >
                     <Text
                       style={{
-                        color: "#fff",
+                        color: colors.text.primary,
                         fontSize: 15,
                         marginVertical: 8,
                       }}
@@ -530,7 +531,7 @@ const Home = () => {
                     </Text>
                     <Text
                       style={{
-                        color: "#727272ff",
+                        color: colors.text.tertiary,
                         fontSize: 15,
                       }}
                     >
@@ -555,21 +556,14 @@ const Home = () => {
                   fontSize: 20,
                   fontWeight: "bold",
                   alignSelf: "flex-start",
-                  color: "#fdfcfc",
+                  color: colors.text.heading,
                 }}
               >
                 Rooms
               </Text>
 
               <CustomHomeButton
-                style={{
-                  width: 60,
-                  height: 30,
-                  borderRadius: 50,
-                  backgroundColor: "#64B666",
-                  elevation: 5,
-                  justifyContent: "center",
-                }}
+                style={styles.addButton}
                 iconStyle={{
                   width: 20,
                   height: 20,
@@ -609,15 +603,10 @@ const Home = () => {
                       title={item.name}
                       imageSource={{ uri: item.image }}
                       deviceTitle={buttonCounts[item.id] ?? 0}
-                      style={{
-                        width: width * 0.43,
-                        height: height * 0.2,
-                        borderRadius: 25,
-                        backgroundColor: "#1B2421",
-                        padding: 10,
-                        borderWidth: 1,
-                        borderColor: isHovered ? "#64B666" : "#1B2421",
-                      }}
+                      style={[
+                        styles.roomCard,
+                        { borderColor: isHovered ? colors.accent.primary : colors.background.card },
+                      ]}
                       onPress={() => {
                         navigation.navigate("Devices", {
                           name: item.name,
@@ -640,7 +629,7 @@ const Home = () => {
             snapPoints={snapPoints}
             style={{
               flex: 1,
-              backgroundColor: "#fff",
+              backgroundColor: colors.background.input,
               borderTopLeftRadius: 20,
               borderTopRightRadius: 20,
             }}
@@ -654,7 +643,7 @@ const Home = () => {
               style={{
                 flex: 1,
                 padding: 36,
-                backgroundColor: "#fff",
+                backgroundColor: colors.background.input,
               }}
             >
               <Text
@@ -669,16 +658,16 @@ const Home = () => {
               </Text>
               <BottomSheetTextInput
                 style={{
-                  borderColor: "#000",
+                  borderColor: colors.border.default,
                   borderWidth: 1,
                   width: "100%",
                   borderRadius: 15,
                   paddingLeft: 20,
                   marginVertical: "5%",
-                  color: "#000",
+                  color: colors.text.inverse,
                 }}
                 placeholder="Name"
-                placeholderTextColor={"#000"}
+                placeholderTextColor={colors.text.secondary}
                 onChangeText={(value: any) => {
                   setForm({ ...form, roomName: value });
                 }}
@@ -695,16 +684,16 @@ const Home = () => {
               </Text>
               <BottomSheetTextInput
                 style={{
-                  borderColor: "#000",
+                  borderColor: colors.border.default,
                   borderWidth: 1,
                   width: "100%",
                   borderRadius: 15,
                   paddingLeft: 20,
                   marginVertical: "5%",
-                  color: "#000",
+                  color: colors.text.inverse,
                 }}
                 placeholder="Id"
-                placeholderTextColor={"#000"}
+                placeholderTextColor={colors.text.secondary}
                 keyboardType="numeric"
                 onChangeText={(value: any) => {
                   setForm({ ...form, devicesNumber: value });
@@ -734,7 +723,7 @@ const Home = () => {
                 style={{
                   borderRadius: 15,
                   marginVertical: "5%",
-                  backgroundColor: "#64B666",
+                  backgroundColor: colors.accent.primary,
                   width: "100%",
                   height: 40,
                   alignItems: "center",
@@ -757,27 +746,15 @@ const Home = () => {
           </BottomSheetModal>
           <Modal transparent visible={visible} animationType="none">
             <TouchableOpacity
-              style={{
-                flex: 1,
-                justifyContent: "flex-end",
-              }}
+              style={styles.modalContainer}
               onPress={hideAlert}
               activeOpacity={1}
             >
               <Animated.View
-                style={{
-                  backgroundColor: "red",
-                  padding: 20,
-                  borderTopLeftRadius: 20,
-                  borderTopRightRadius: 20,
-                }}
+                style={styles.modalContent}
               >
                 <Text
-                  style={{
-                    fontSize: 16,
-                    marginBottom: 10,
-                    color: "#fff",
-                  }}
+                  style={styles.modalText}
                 >
                   {alertMessage.message}
                 </Text>
