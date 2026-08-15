@@ -1,4 +1,5 @@
 import { CustomBottomSheetProps } from "@/types/type";
+import { colors } from "@/theme/colors";
 import {
   BottomSheetModal,
   BottomSheetView
@@ -37,7 +38,7 @@ CustomBottomSheetProps
 const styles = StyleSheet.create({
   bottomSheetContainer: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: colors.background.input,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   },
@@ -45,6 +46,6 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 36,
     alignItems: "center",
-    backgroundColor: "#fff",
+    backgroundColor: colors.background.input,
   },
 });

@@ -1,4 +1,5 @@
 import { DimmerProps } from "@/types/type";
+import { colors } from "@/theme/colors";
 import * as Haptics from "expo-haptics";
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
@@ -335,14 +336,14 @@ export default function CustomDimmerSlider({
                       x2="100%"
                       y2="0%"
                     >
-                      <Stop offset="0%" stopColor="#7AE582" />
-                      <Stop offset="100%" stopColor="#D4FF6A" />
+                      <Stop offset="0%" stopColor={colors.accent.dimmerStart} />
+                      <Stop offset="100%" stopColor={colors.accent.dimmerEnd} />
                     </LinearGradient>
                   </Defs>
                   <Path
                     d={arcMetrics.arcPath}
                     fill="none"
-                    stroke="rgba(255,255,255,0.1)"
+                    stroke={colors.overlay.dimmerBadge}
                     strokeWidth={STROKE_WIDTH}
                     strokeLinecap="round"
                   />
@@ -485,17 +486,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 10,
-    backgroundColor: "rgba(255,255,255,0.1)",
+    backgroundColor: colors.overlay.dimmerBadge,
     alignItems: "center",
     marginTop: 2,
   },
   valueText: {
-    color: "#FFFFFF",
+    color: colors.text.onAccent,
     fontSize: 13,
     fontWeight: "700",
   },
   titleBelow: {
-    color: "#FFFFFF",
+    color: colors.text.onAccent,
     fontSize: 18,
     fontWeight: "700",
     textAlign: "center",
@@ -507,10 +508,10 @@ const styles = StyleSheet.create({
     width: THUMB_SIZE,
     height: THUMB_SIZE,
     borderRadius: THUMB_SIZE / 2,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.text.onAccent,
     borderWidth: 2,
-    borderColor: "#7AE582",
-    shadowColor: "#7AE582",
+    borderColor: colors.accent.dimmerStart,
+    shadowColor: colors.accent.dimmerStart,
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.5,
     shadowRadius: 6,
@@ -521,6 +522,6 @@ const styles = StyleSheet.create({
     width: THUMB_SIZE,
     height: THUMB_SIZE,
     borderRadius: THUMB_SIZE / 2,
-    backgroundColor: "#7AE582",
+    backgroundColor: colors.accent.dimmerStart,
   },
 });

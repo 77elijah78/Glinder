@@ -1,4 +1,5 @@
 import { CustomSwitchProps } from "@/types/type";
+import { colors } from "@/theme/colors";
 import React, { useCallback, useEffect } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
@@ -9,9 +10,9 @@ import Animated, {
 
 const CustomSwitch = ({
   active,
-  activeColor = "#4CD964",
-  inActiveColor = "#B2BDB3",
-  thumbColor = "#FE1F5E",
+  activeColor = colors.accent.switchActive,
+  inActiveColor = colors.accent.switchInactive,
+  thumbColor = colors.accent.switchInactive,
   duration = 350,
   scale = 1,
   onToggle,
@@ -80,7 +81,7 @@ const styles = StyleSheet.create({
     height: 20,
     borderRadius: 30,
     justifyContent: "center",
-    backgroundColor: "#B2BDB3",
+    backgroundColor: colors.accent.switchInactive,
     elevation: 2,
   },
   AnimatedView: {
@@ -88,8 +89,8 @@ const styles = StyleSheet.create({
     width: 19,
     height: 19,
     borderRadius: 30,
-    backgroundColor: "#fff",
-    shadowColor: "black",
+    backgroundColor: colors.background.input,
+    shadowColor: colors.shadow.card,
     shadowOpacity: 0.2,
     shadowOffset: {
       width: 0,
@@ -99,7 +100,7 @@ const styles = StyleSheet.create({
   },
   text: {
     alignSelf: "center",
-    color: "#fff",
+    color: colors.text.primary,
     fontWeight: "bold",
   },
 });
