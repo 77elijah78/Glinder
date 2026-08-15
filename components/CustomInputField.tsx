@@ -1,4 +1,5 @@
 import { InputProps } from "@/types/type";
+import { colors, styles } from "@/theme/styles";
 import React, { useState } from "react";
 import {
   Image,
@@ -35,14 +36,10 @@ const InputField = ({
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View>
           <Text
-            style={{
-              marginVertical: 8,
-              width: "100%",
-              marginBottom: 10,
-              marginLeft: 5,
-              fontSize: 15,
-              color: "#7c7a7a",
-            }}
+            style={[
+              styles.inputLabel,
+              labelStyle,
+            ]}
           >{`${label}`}</Text>
           <View
             style={[
@@ -52,10 +49,10 @@ const InputField = ({
                 elevation: 3,
                 flexDirection: "row",
                 alignItems: "center",
-                backgroundColor: "white",
+                backgroundColor: colors.background.input,
                 borderWidth: 2,
                 paddingHorizontal: 16,
-                borderColor: isFocused ? "#60A5FA" : "#F5F5F5",
+                borderColor: isFocused ? colors.border.focused : colors.border.unfocused,
               },
               containerStyle,
             ]}
@@ -71,12 +68,12 @@ const InputField = ({
               />
             )}
             <TextInput
-              style={[{ color: "#000",flex:1,fontSize:15,paddingHorizontal:10,paddingVertical:10, }, inputStyle]}
+              style={[{ color: colors.text.inverse, flex: 1, fontSize: 15, paddingHorizontal: 10, paddingVertical: 10, }, inputStyle]}
               secureTextEntry={secureTextEntry}
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
               placeholder={placeholder}
-              placeholderTextColor={"#a1a1a1"}
+              placeholderTextColor={colors.inputPlaceholder}
               onChangeText={onChangeText}
               keyboardType={keyboardType}
               value={value}

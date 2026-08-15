@@ -1,5 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
+import { colors } from "@/theme/colors";
 import React from "react";
 import {
   StyleSheet,
@@ -30,7 +31,7 @@ export default function CustomTabBar({
           typeof options.tabBarLabel === "function"
             ? options.tabBarLabel({
                 focused: isFocused,
-                color: "#fff",
+                color: colors.text.primary,
                 position: "beside-icon",
                 children: options.title ?? route.name,
               })
@@ -64,7 +65,7 @@ export default function CustomTabBar({
             onLongPress={onLongPress}
             style={[styles.tabButton, isFocused && styles.tabButtonFocused]}
           >
-            {getIconByRouteName(route.name, "#fdfdfd")}
+            {getIconByRouteName(route.name, colors.tabIcon)}
             {isFocused &&
               (typeof label === "string" ? (
                 <Text style={styles.label}>{label}</Text>
@@ -102,12 +103,12 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     paddingVertical: 16,
     paddingHorizontal: 12,
-    shadowColor: "#000",
+    shadowColor: colors.shadow.card,
     shadowOffset: { width: 0, height: 10 },
     shadowRadius: 20,
     shadowOpacity: 0.1,
     justifyContent: "center",
-    backgroundColor: "#1B2421",
+    backgroundColor: colors.background.card,
   },
   tabButton: {
     alignItems: "center",
@@ -118,10 +119,10 @@ const styles = StyleSheet.create({
     borderRadius: 20,
   },
   tabButtonFocused: {
-    backgroundColor: "#64B666",
+    backgroundColor: colors.accent.primary,
   },
   label: {
-    color: "#fff",
+    color: colors.text.primary,
     overflow: "hidden",
     marginLeft: 8,
   },
