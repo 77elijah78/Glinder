@@ -3,6 +3,7 @@ import CustomInputField from "@/components/CustomInputField";
 import { config } from "@/config";
 import { icons } from "@/constants";
 import { insertLoginDetail } from "@/database/insertQueries";
+import { colors, styles } from "@/theme/styles";
 import WebSocketService from "@/services/SocketManager";
 import { router } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
@@ -100,7 +101,7 @@ const SignIn = () => {
   };
 
   return (
-    <SafeAreaView style={{ backgroundColor: "#0c3434" }}>
+    <SafeAreaView style={{ backgroundColor: colors.background.auth }}>
       <Modal transparent visible={visible} animationType="none">
         <TouchableOpacity
           style={{
@@ -112,7 +113,7 @@ const SignIn = () => {
         >
           <Animated.View
             style={{
-              backgroundColor: "red",
+              backgroundColor: colors.accent.danger,
               padding: 20,
               borderTopLeftRadius: 20,
               borderTopRightRadius: 20,
@@ -122,7 +123,7 @@ const SignIn = () => {
               style={{
                 fontSize: 16,
                 marginBottom: 10,
-                color: "#fff",
+                color: colors.text.primary,
               }}
             >
               {alertMessage.message}
@@ -137,7 +138,7 @@ const SignIn = () => {
             style={{
               fontSize: 20,
               fontWeight: "bold",
-              color: "#ffffff",
+              color: colors.text.primary,
               marginTop: 40,
               width: "60%",
             }}
@@ -148,7 +149,7 @@ const SignIn = () => {
             style={{
               fontSize: 12,
               fontWeight: "300",
-              color: "#777575",
+              color: colors.text.muted,
               marginTop: 10,
             }}
           >
@@ -158,16 +159,7 @@ const SignIn = () => {
       </View>
 
       <ScrollView
-        style={{
-          borderTopLeftRadius: 40,
-          borderTopRightRadius: 40,
-          width: "100%",
-          backgroundColor: "#f9fbfc",
-          height: "100%",
-          marginTop: 40,
-          padding: 20,
-          paddingTop: 40,
-        }}
+        style={styles.authScrollView}
       >
         <CustomInputField
           label={"PhoneNumber"}
@@ -178,7 +170,7 @@ const SignIn = () => {
             setForm({ ...form, phoneNumber: value })
           }
           style={{
-            borderColor: "#7c7a7a",
+            borderColor: colors.text.secondary,
           }}
         />
 
@@ -189,17 +181,13 @@ const SignIn = () => {
           value={form.password}
           onChangeText={(value: any) => setForm({ ...form, password: value })}
           style={{
-            borderColor: "#7c7a7a",
+            borderColor: colors.text.secondary,
           }}
           secureTextEntry={true}
         />
         <View className="w-full ">
           <Text
-            style={{
-              color: "#7c7a7a",
-              textDecorationLine: "underline",
-              alignSelf: "flex-end",
-            }}
+            style={styles.authForgotPassword}
           >
             Forget Password?
           </Text>
@@ -212,7 +200,7 @@ const SignIn = () => {
             height: 40,
             alignItems: "center",
             justifyContent: "center",
-            backgroundColor: "#0c3434",
+            backgroundColor: colors.background.auth,
             borderRadius: 15,
           }}
           onPress={sendPostRequest}
@@ -227,11 +215,11 @@ const SignIn = () => {
             marginTop: "70%",
           }}
         >
-          <Text style={{ fontSize: 13, color: "#7c7a7a" }}>
+          <Text style={styles.authBottomText}>
             Dont have a account yet ?{" "}
           </Text>
           <Text
-            style={{ fontSize: 13, color: "#2c95ffff" }}
+            style={styles.authLink}
             onPress={() => {
               router.replace("/(auth)/sign-up");
             }}

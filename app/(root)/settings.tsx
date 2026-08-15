@@ -1,5 +1,6 @@
 import CustomButton from "@/components/CustomButton";
 import CustomHomeButton from "@/components/CustomHomeButton";
+import { styles } from "@/theme/styles";
 import { icons } from "@/constants";
 import { deleteLoginDetail } from "@/database/deleteQueries";
 import { getLoginDetailPhone } from "@/database/getQueries";
@@ -7,7 +8,7 @@ import WebSocketService from "@/services/SocketManager";
 import { router } from "expo-router";
 import { goBack } from "expo-router/build/global-state/routing";
 import React, { useCallback } from "react";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const settingsOptions = [
@@ -77,83 +78,5 @@ const Settings = () => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    width: "100%",
-    backgroundColor: "#121816",
-    paddingVertical: 8,
-    paddingHorizontal: 0,
-  },
-  headerRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginTop: 5,
-    paddingHorizontal: 16,
-    width: "100%",
-    position: "relative",
-    height: 54,
-  },
-  backBtn: {
-    width: 50,
-    height: 50,
-    borderRadius: 15,
-    borderColor: "#fff",
-    borderWidth: 1,
-    justifyContent: "center",
-    backgroundColor: "#1B2421",
-    marginRight: 14,
-  },
-  backIcon: {
-    width: 22,
-    height: 22,
-    alignSelf: "center",
-  },
-  headerText: {
-    fontWeight: "bold",
-    fontSize: 24,
-    color: "#fff",
-    letterSpacing: 1,
-    position: "absolute",
-    alignSelf: "center",
-    left: "50%",
-    transform: [{ translateX: -48 }],
-  },
-  optionsContainer: {
-    flex: 1,
-    justifyContent: "flex-start",
-    paddingHorizontal: 22,
-    paddingTop: 38,
-  },
-  optionButton: {
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#1B2421",
-    borderRadius: 15,
-    borderColor: "#fff",
-    borderWidth: 1,
-    marginVertical: 13,
-    flexDirection: "row",
-    elevation: 4,
-    paddingLeft: 8,
-  },
-  optionIcon: {
-    width: 24,
-    height: 24,
-    marginRight: 8,
-  },
-  logoutButton: {
-    backgroundColor: "#212b28",
-    borderColor: "#ef4848",
-    marginTop: 22,
-  },
-  logoutIcon: {
-    width: 21,
-    height: 21,
-    tintColor: "#ef4848",
-    marginRight: 7,
-  },
-});
 
 export default Settings;

@@ -11,6 +11,7 @@ import { View } from "react-native";
 import Events from "@/app/(root)/events";
 import Devices from "./devices";
 import Settings from "./settings";
+import { colors } from "@/theme/styles";
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -18,10 +19,7 @@ const Tab = createBottomTabNavigator();
 function TabLayout() {
   return (
     <View
-      style={{
-        flex: 1,
-        backgroundColor: "#121816",
-      }}
+      style={styles.rootView}
     >
       <Tab.Navigator
         tabBar={(props) => <TabBar {...props} />}
@@ -64,10 +62,7 @@ function TabLayout() {
 function AppLayout() {
   return (
     <View
-      style={{
-        flex: 1,
-        backgroundColor: "#121816",
-      }}
+      style={styles.rootView}
     >
       <Stack.Navigator
         screenOptions={{
@@ -99,3 +94,10 @@ const layout = () => {
 };
 
 export default layout;
+
+const styles = {
+  rootView: {
+    flex: 1,
+    backgroundColor: colors.background.primary,
+  },
+};

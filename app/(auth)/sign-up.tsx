@@ -4,6 +4,7 @@ import CustomInputField from "@/components/CustomInputField";
 import { config } from "@/config";
 import { icons, images } from "@/constants";
 import { insertSignUpDetail } from "@/database/insertQueries";
+import { colors, styles } from "@/theme/styles";
 import { useNavigation } from "@react-navigation/native";
 import { router } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
@@ -96,7 +97,7 @@ const SignUp = () => {
 
   const navigation = useNavigation();
   return (
-    <View style={{ backgroundColor: "#0c3434" }}>
+    <View style={{ backgroundColor: colors.background.auth }}>
       <Modal transparent visible={visible} animationType="none">
         <TouchableOpacity
           style={{
@@ -108,7 +109,7 @@ const SignUp = () => {
         >
           <Animated.View
             style={{
-              backgroundColor: "red",
+              backgroundColor: colors.accent.danger,
               padding: 20,
               borderTopLeftRadius: 20,
               borderTopRightRadius: 20,
@@ -118,7 +119,7 @@ const SignUp = () => {
               style={{
                 fontSize: 16,
                 marginBottom: 10,
-                color: "#fff",
+                color: colors.text.primary,
               }}
             >
               {alertMessage.message}
@@ -129,47 +130,22 @@ const SignUp = () => {
 
       <CustomHomeButton
         icon={icons.backarrow2}
-        style={{
-          backgroundColor: "#0c3434",
-          width: 50,
-          height: 50,
-          borderRadius: 15,
-          marginTop: 20,
-          marginLeft: 20,
-          borderColor: "#235757",
-          borderWidth: 1,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
+        style={styles.authBackButton}
+        iconStyle={styles.authBackIcon}
         onPress={() => {
           router.replace("/(auth)/sign-in");
-        }}
-        iconStyle={{
-          width: 20,
-          height: 20,
         }}
       />
 
       <View>
         <View style={{ width: "100%", paddingLeft: 25 }}>
           <Text
-            style={{
-              fontSize: 20,
-              fontWeight: "bold",
-              color: "#ffffff",
-              marginTop: 40,
-              width: "60%",
-            }}
+            style={styles.authTitle}
           >
             Sign up now to access your smart home account
           </Text>
           <Text
-            style={{
-              fontSize: 12,
-              fontWeight: "light",
-              color: "#777575",
-              marginTop: 10,
-            }}
+            style={styles.authSubtitle}
           >
             Sign up to access your account and exclusive features .
           </Text>
@@ -177,16 +153,7 @@ const SignUp = () => {
       </View>
 
       <View
-        style={{
-          borderTopLeftRadius: 40,
-          borderTopRightRadius: 40,
-          width: "100%",
-          backgroundColor: "#f9fbfc",
-          height: "100%",
-          marginTop: 40,
-          padding: 20,
-          paddingTop: 40,
-        }}
+        style={styles.authScrollView}
       >
         <CustomInputField
           label={"First Name"}
@@ -212,7 +179,7 @@ const SignUp = () => {
           placeholder={"PhoneNumber"}
           icon={icons.phone}
           style={{
-            borderColor: "#7c7a7a",
+            borderColor: colors.text.secondary,
           }}
           value={form.phoneNumber}
           keyboardType="numeric"
@@ -226,7 +193,7 @@ const SignUp = () => {
           placeholder={"********"}
           icon={icons.lock}
           style={{
-            borderColor: "#7c7a7a",
+            borderColor: colors.text.secondary,
           }}
           value={form.password}
           onChangeText={(value: any) => setForm({ ...form, password: value })}
@@ -237,7 +204,7 @@ const SignUp = () => {
           title={"Register"}
           style={{
             marginTop: 30,
-            backgroundColor: "#0c3434",
+            backgroundColor: colors.background.auth,
             alignItems: "center",
             justifyContent: "center",
             borderRadius: 15,
@@ -258,11 +225,11 @@ const SignUp = () => {
             justifyContent: "center",
           }}
         >
-          <Text style={{ fontSize: 13, color: "#7c7a7a" }}>
+          <Text style={styles.authBottomText}>
             Alread have a account ?{" "}
           </Text>
           <Text
-            style={{ fontSize: 13, color: "#0571e0" }}
+            style={styles.authLink}
             onPress={() => {
               router.replace("/(auth)/sign-in");
             }}
@@ -282,13 +249,7 @@ const SignUp = () => {
         className="items-center justify-center"
       >
         <View
-          style={{
-            width: 350,
-            height: 300,
-            borderRadius: 20,
-            backgroundColor: "#fff",
-            padding: 40,
-          }}
+          style={styles.verificationModal}
         >
           <Text
             style={{
@@ -300,9 +261,7 @@ const SignUp = () => {
           </Text>
 
           <Text
-            style={{
-              color: "#818181",
-            }}
+            style={styles.verificationText}
           >
             we are sent a verification code to {form.phoneNumber}
           </Text>
@@ -314,7 +273,7 @@ const SignUp = () => {
               setVerificaton({ ...verificaton, code: value })
             }
             style={{
-              backgroundColor: "#ffffff",
+              backgroundColor: colors.background.input,
             }}
             icon={icons.lock}
           />
@@ -323,7 +282,7 @@ const SignUp = () => {
             title={"Verify"}
             style={{
               marginTop: 30,
-              backgroundColor: "#0c3434",
+              backgroundColor: colors.background.auth,
               borderRadius: 15,
               alignItems: "center",
               justifyContent: "center",
@@ -373,13 +332,7 @@ const SignUp = () => {
         className="items-center justify-center"
       >
         <View
-          style={{
-            width: 350,
-            height: 300,
-            borderRadius: 20,
-            backgroundColor: "#fff",
-            padding: 40,
-          }}
+          style={styles.verificationModal}
         >
           <Image
             source={images.check}
@@ -394,7 +347,7 @@ const SignUp = () => {
             title={"Log In"}
             style={{
               marginTop: 30,
-              backgroundColor: "#0c3434",
+              backgroundColor: colors.background.auth,
               borderRadius: 15,
               alignItems: "center",
               justifyContent: "center",

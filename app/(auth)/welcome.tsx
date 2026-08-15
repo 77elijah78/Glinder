@@ -1,4 +1,5 @@
 import CustomButton from "@/components/CustomButton";
+import { colors } from "@/theme/styles";
 import { onboarding } from "@/constants";
 import { router } from "expo-router";
 import { useRef, useState } from "react";
@@ -11,34 +12,34 @@ const Welcome = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const isLastSlide = activeIndex === onboarding.length - 1;
   return (
-    <SafeAreaView className="flex h-full items-center justify-between bg-white">
+    <SafeAreaView style={{ flex: 1, alignItems: "center", justifyContent: "space-between", backgroundColor: colors.background.input }}>
       <TouchableOpacity
         onPress={() => {
           router.replace("/(auth)/sign-in");
         }}
-        className=" w-full flex justify-end items-end p-5"
+        style={{ width: "100%", flexDirection: "row", justifyContent: "flex-end", alignItems: "center", padding: 16 }}
       >
-        <Text className="text-black text-md font-bold">Skip</Text>
+        <Text style={{ color: colors.text.inverse, fontSize: 14, fontWeight: "bold" }}>Skip</Text>
       </TouchableOpacity>
 
       <Swiper
         ref={swiperRef}
         loop={false}
-        dot={<View className="w-[32px] h-[4px] mx-1 bg-[#E2E8F0]" />}
-        activeDot={<View className="w-[32px] h-[4px] mx-1 bg-blue-500" />}
+        dot={<View style={{ width: 32, height: 4, marginHorizontal: 4, backgroundColor: colors.text.muted }} />}
+        activeDot={<View style={{ width: 32, height: 4, marginHorizontal: 4, backgroundColor: colors.accent.mode }} />}
         onIndexChanged={(index) => setActiveIndex(index)}
       >
         {onboarding.map((item, index) => (
           <View
             key={item.id}
-            className="flex-1 items-center justify-center p-5"
+            style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 20 }}
           >
             <Image
               source={item.image}
-              className="w-full h-[300px]"
+              style={{ width: "100%", height: 300 }}
               resizeMode="contain"
             />
-            <Text className="text-lg font-bold">{item.title}</Text>
+            <Text style={{ fontSize: 18, fontWeight: "bold", color: colors.text.inverse }}>{item.title}</Text>
           </View>
         ))}
       </Swiper>ss
