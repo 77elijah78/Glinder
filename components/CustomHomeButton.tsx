@@ -1,6 +1,7 @@
 import { ButtonHomeProps } from "@/types/type";
+import { styles } from "@/theme/styles";
 import React from "react";
-import { Image, TouchableOpacity } from 'react-native';
+import { Image, TouchableOpacity, ViewStyle } from "react-native";
 
 
 const CustomHomeButton = ({
@@ -12,13 +13,7 @@ const CustomHomeButton = ({
                           }: ButtonHomeProps) =>
     <TouchableOpacity
         onPress={onPress}
-        style={{
-            width:"100%",
-            padding: 12,
-            flexDirection: 'row',
-            justifyContent: 'center',
-            alignItems: 'center',
-        }}
+        style={[styles.homeButton, props.style as ViewStyle]}
         {...props}
     >
 

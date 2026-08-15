@@ -1,4 +1,5 @@
 import { CustomRoomButtonProps } from "@/types/type";
+import { styles } from "@/theme/styles";
 import {
     Text,
     TouchableOpacity,
@@ -43,12 +44,7 @@ const CustomRoomButton = ({
         ]}
       />
       <Text
-        style={{
-          fontSize: 16,
-          alignSelf: "center",
-          marginTop: 5,
-          color: "#fff",
-        }}
+        style={styles.roomTitle}
       >
         {title}
       </Text>
@@ -60,21 +56,13 @@ const CustomRoomButton = ({
         }}
       >
         <Text
-          style={{
-            fontSize: 14,
-            alignSelf: "center",
-            color: "#BAC4BB",
-          }}
+          style={styles.roomDeviceCount}
         >
           Pols:{" "}
         </Text>
 
         <Text
-          style={{
-            fontSize: 14,
-            alignSelf: "center",
-            color: "#BAC4BB",
-          }}
+          style={styles.roomDeviceCount}
         >
           {deviceTitle as number}
         </Text>
