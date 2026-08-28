@@ -45,29 +45,21 @@ export const updateButtonState = async (
   );
 };
 
-export const updateButtonsFromStats = async (roomId: string, stats: any) => {
+export const updateButtonsFromStats = async (roomId: string, stats: { buttonId: string; state: number }[]) => {
   const db = await getDB();
 
-  const caseStatement = stats
-    .map(
-      (stat: { buttonId: any; state: any }) => `
-      WHEN buttonId = '${stat.buttonId}' THEN ${stat.state}
-    `,
-    )
-    .join(" ");
-
-  const query = `
-    UPDATE buttons
-    SET state = CASE
-      ${caseStatement}
-      ELSE state  -- If no match, keep the existing state
-    END
-    WHERE roomId = ?;
-  `;
-
   try {
-    await db.runAsync(query, [roomId]);
-  } catch (error) {}
+    await db.withTransactionAsync(async () => {
+      for (const stat of stats) {
+        await db.runAsync(
+          `UPDATE buttons SET state = ? WHERE buttonId = ? AND roomId = ?`,
+          [stat.state, stat.buttonId, roomId],
+        );
+      }
+    });
+  } catch (error) {
+    console.error("Failed to update button states:", error);
+  }
 };
 
 
