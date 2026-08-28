@@ -56,7 +56,6 @@ export function useEvents() {
       console.log(error);
     }
   };
-  const updateEvents = async () => {};
 
   const addPolsToEvents = async (
     eventOnButtons: [],
@@ -104,24 +103,13 @@ export function useEvents() {
     }
   };
 
-  const eventsButtons = async (eventId: number) => {
-    try {
-      const eventButtons = await getEventOnButtons(eventId);
-      console.log(eventButtons);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   return {
     events,
     eventMap,
     reload: loadEvents,
     addEvent,
-    eventsButtons,
     toggleEvent,
     addPolsToEvents,
-    updateEvents,
     delEvent,
   };
 }

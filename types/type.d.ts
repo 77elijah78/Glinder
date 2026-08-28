@@ -6,7 +6,7 @@ import {
   ViewStyle,
 } from "react-native";
 
-declare interface ButtonProps extends TouchableOpacityProps {
+export interface ButtonProps extends TouchableOpacityProps {
   title: string;
   bgVariant?: "primary" | "secondary" | "danger" | "outline" | "success";
   textVariant?: "primary" | "default" | "secondary" | "danger" | "success";
@@ -20,13 +20,13 @@ declare interface ButtonProps extends TouchableOpacityProps {
   mode: string;
 }
 
-declare interface ButtonHomeProps extends TouchableOpacityProps {
+export interface ButtonHomeProps extends TouchableOpacityProps {
   className?: string;
   icon?: ImageSourcePropType;
   iconStyle?: ImageStyle;
 }
 
-declare interface InputProps extends TouchableOpacityProps {
+export interface InputProps extends TouchableOpacityProps {
   label: string;
   labelStyle?: React.CSSProperties;
   icon?: ImageSourcePropType;
@@ -41,14 +41,14 @@ declare interface InputProps extends TouchableOpacityProps {
   keyboardType?: any;
 }
 
-declare interface CustomRoomButtonProps extends TouchableOpacityProps {
+export interface CustomRoomButtonProps extends TouchableOpacityProps {
   title: string;
-  deviceTitle: Number;
+  deviceTitle: number;
   imageSource?: ImageSourcePropType;
   onPressIn?: () => void;
 }
 
-declare interface CustomSwitchProps extends TouchableOpacityProps {
+export interface CustomSwitchProps extends TouchableOpacityProps {
   active: boolean;
   activeColor: string;
   inActiveColor: string;
@@ -59,11 +59,11 @@ declare interface CustomSwitchProps extends TouchableOpacityProps {
   style?: ViewStyle;
 }
 
-declare interface IconCheckBoxProps {
-  active: Boolean;
+export interface IconCheckBoxProps {
+  active: boolean;
 }
 
-declare interface DimmerProps {
+export interface DimmerProps {
   title: string;
   icon: ImageSourcePropType;
   onLongPress?: () => void;
@@ -72,11 +72,11 @@ declare interface DimmerProps {
   progressFromStore: number;
 }
 
-declare interface EventButtonProps {
+export interface EventButtonProps {
   title: string;
   image: ImageSourcePropType;
-  onPress?: ()=>void
-  onLongPress?: ()=>void;
+  onPress?: () => void;
+  onLongPress?: () => void;
 }
 export type RootStackParamList = {
   Devices: { name: string; roomId: string };
