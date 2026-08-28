@@ -20,24 +20,24 @@ export const getEvents = async (): Promise<Event[]> => {
 
 export const getEventOnButtons = async (eventId:number):Promise<{eventOnButtons:string}> => {
   const db = await getDB();
-  const [result] = await db.getAllAsync<{eventOnButtons:string}>(
+  const result = (await db.getAllAsync<{eventOnButtons:string}>(
     `SELECT eventOnButtons
                                  FROM eventButtons
                                  WHERE eventId = ?`,
     [eventId],
-  );
-  return result
+  ))[0];
+  return result ?? { eventOnButtons: "" };
 };
 
 export const getEventOffButtons = async (eventId:number):Promise<{eventOffButtons:string}> => {
   const db = await getDB();
-  const [result] = await db.getAllAsync<{eventOffButtons:string}>(
+  const result = (await db.getAllAsync<{eventOffButtons:string}>(
     `SELECT eventOffButtons
                                  FROM eventButtons
                                  WHERE eventId = ?`,
     [eventId],
-  );
-  return result
+  ))[0];
+  return result ?? { eventOffButtons: "" };
 };
 
 export const getLoginDetailPhone = async (): Promise<string | null> => {
@@ -81,7 +81,7 @@ export const getLoginDetailPass = async (): Promise<string | null> => {
 
 export const getSignUpDetail = async (phoneNumber: string) => {
   const db = await getDB();
-  await db.runAsync(
+  return await db.getAllAsync(
     `
     SELECT * FROM signUpDetail WHERE phoneNumber = ?`,
     [phoneNumber],
@@ -115,11 +115,11 @@ export const getButtonState = async (
   const db = await getDB();
   const result = (await db.getFirstAsync(
     `SELECT state
-          FROM buttons
-          WHERE buttonId = ?`,
+           FROM buttons
+           WHERE buttonId = ?`,
     [buttonId],
-  )) as { state: number | boolean };
-  return result.state ?? false;
+  )) as { state: number | boolean } | undefined;
+  return result?.state ?? false;
 };
 
 export const getButtonCountByRoom = async (roomId: string): Promise<number> => {
@@ -129,8 +129,8 @@ export const getButtonCountByRoom = async (roomId: string): Promise<number> => {
          FROM buttons
          WHERE roomId = ?`,
     [roomId],
-  )) as ModCountResult;
-  return result.count;
+  )) as ModCountResult | undefined;
+  return result?.count ?? 0;
 };
 
 export const getLoginToken = async (): Promise<string | null> => {

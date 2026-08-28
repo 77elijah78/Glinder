@@ -35,7 +35,7 @@ export const insertSignUpDetail = async (
   const db = await getDB();
   await db.runAsync(
     `
-    INSERT INTO signUpDetail (firstName , lastName , phoneNumber) VALUES ( ? , ? )`,
+    INSERT INTO signUpDetail (firstName , lastName , phoneNumber) VALUES ( ? , ? , ?)`,
     [firstName, lastName, phoneNumber],
   );
 };
@@ -87,8 +87,6 @@ export const insertEventButtons = async (
   const db = await getDB();
   await db.runAsync(
     `INSERT INTO eventButtons (eventOnButtons , eventOffButtons , eventId) VALUES (?,?, ?)`,
-    JSON.stringify(eventOnButtons),
-    JSON.stringify(eventOffButtons),
-    eventId,
+    [JSON.stringify(eventOnButtons), JSON.stringify(eventOffButtons), eventId],
   );
 };
