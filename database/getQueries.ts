@@ -1,16 +1,5 @@
 import type { Button, Event, Room } from "@/types/type";
-import * as SQLite from "expo-sqlite";
-
-let db: SQLite.SQLiteDatabase | null = null;
-
-type ModCountResult = { count: number };
-
-export const getDB = async () => {
-  if (!db) {
-    db = await SQLite.openDatabaseAsync("GlinderDB.db");
-  }
-  return db;
-};
+import { getDB } from "./connection";
 
 export const getEvents = async (): Promise<Event[]> => {
   const db = await getDB();

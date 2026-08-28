@@ -1,9 +1,7 @@
-import * as SQLite from "expo-sqlite";
-
-let db: SQLite.SQLiteDatabase;
+import { getDB } from "./connection";
 
 export const initializeSchema = async () => {
-  db = await SQLite.openDatabaseAsync("GlinderDB.db");
+  const db = await getDB();
 
   await db.runAsync(`
         CREATE TABLE IF NOT EXISTS rooms

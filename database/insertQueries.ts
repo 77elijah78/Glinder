@@ -1,13 +1,4 @@
-import * as SQLite from "expo-sqlite";
-
-let db: SQLite.SQLiteDatabase | null = null;
-
-export const getDB = async () => {
-  if (!db) {
-    db = await SQLite.openDatabaseAsync("GlinderDB.db");
-  }
-  return db;
-};
+import { getDB } from "./connection";
 
 export const insertLoginDetail = async (
   phoneNumber: string,

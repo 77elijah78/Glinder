@@ -1,7 +1,5 @@
-import * as SQLite from "expo-sqlite";
-
-let db: SQLite.SQLiteDatabase;
+import { getDB } from "./connection";
 
 export const initDB = async () => {
-  db = await SQLite.openDatabaseAsync("GlinderDB.db");
+  await getDB();
 };
