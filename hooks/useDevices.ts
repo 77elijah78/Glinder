@@ -1,5 +1,6 @@
 import { deleteButton } from "@/database/deleteQueries";
 import { getButtonsByRoom, getButtonState } from "@/database/getQueries";
+import { config } from "@/config";
 import { insertButton } from "@/database/insertQueries";
 import {
   updateButtonByRoom,
@@ -26,7 +27,7 @@ export function useDevices(roomId: string) {
   const toggleDevice = async (buttonId: string, value: boolean) => {
     socket.send(
       JSON.stringify({
-        targetId: "690b52510ab69aa11388bc7d",
+        targetId: config.deviceTargetId,
         payload: value ? `$L=${buttonId}&A=10#` : `$L=${buttonId}&A=0#`,
       }),
     );
@@ -51,7 +52,7 @@ export function useDevices(roomId: string) {
       );
       socket.send(
         JSON.stringify({
-          targetId: "690b52510ab69aa11388bc7d",
+          targetId: config.deviceTargetId,
           addDevice: `${buttonId}`,
         }),
       );

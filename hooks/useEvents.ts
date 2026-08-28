@@ -4,6 +4,7 @@ import {
   getEventOnButtons,
   getEvents,
 } from "@/database/getQueries";
+import { config } from "@/config";
 import { insertEvent, insertEventButtons } from "@/database/insertQueries";
 import WebSocketService from "@/services/SocketManager";
 import type { Event } from "@/types/type";
@@ -80,7 +81,7 @@ export function useEvents() {
         for (const eventGi of eventOn) {
           socket.send(
             JSON.stringify({
-              targetId: "68c036b716e9da443f865844",
+              targetId: config.eventTargetId,
               payload: `$L=${eventGi}&A=10#`,
             }),
           );
@@ -90,7 +91,7 @@ export function useEvents() {
         for (const eventGi of eventOff) {
           socket.send(
             JSON.stringify({
-              targetId: "68c036b716e9da443f865844",
+              targetId: config.eventTargetId,
               payload: `$L=${eventGi}&A=0#`,
             }),
           );
