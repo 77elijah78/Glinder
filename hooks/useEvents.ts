@@ -10,10 +10,11 @@ import WebSocketService from "@/services/SocketManager";
 import type { Event } from "@/types/type";
 import { useMemo, useState } from "react";
 
+const delay = (ms: number) =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
 export function useEvents() {
   const [eventMap, setEventMap] = useState<Map<number, Event>>(new Map());
-  const delay = (ms: number) =>
-    new Promise((resolve) => setTimeout(resolve, ms));
 
   const loadEvents = async () => {
     const events = await getEvents();
@@ -26,21 +27,20 @@ export function useEvents() {
 
   const addEvent = async (name: string, eventId: number, image: string) => {
     try {
-      await insertEvent(name, eventId, image);
+      const newId = await insertEvent(name, eventId, image);
+      setEventMap((prev) => {
+        const newMap = new Map(prev);
+        newMap.set(newId, {
+          id: newId,
+          name: name,
+          eventId: eventId,
+          image: image,
+        });
+        return newMap;
+      });
     } catch (error) {
       console.log(error);
     }
-    const events = await getEvents();
-    setEventMap((prev) => {
-      const newMap = new Map(prev);
-      newMap.set(events.length, {
-        id: events.length,
-        name: name,
-        eventId: eventId,
-        image: image,
-      });
-      return newMap;
-    });
   };
 
   const delEvent = async (eventId: number) => {

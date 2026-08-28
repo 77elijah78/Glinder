@@ -59,11 +59,12 @@ export const insertButton = async (
   option: string,
 ) => {
   const db = await getDB();
-  await db.runAsync(
+  const result = await db.runAsync(
     `INSERT INTO buttons (buttonId, name, icon,state, roomId,roomName, option)
          VALUES (?, ?, ?, ?,?,?,?)`,
     [buttonId, name, icon, state, roomId, roomName, option],
   );
+  return result.insertId;
 };
 
 export const insertEvent = async (
@@ -72,11 +73,12 @@ export const insertEvent = async (
   image: string,
 ) => {
   const db = await getDB();
-  await db.runAsync(`INSERT INTO events (name,eventId,image) VALUES (?,?,?)`, [
+  const result = await db.runAsync(`INSERT INTO events (name,eventId,image) VALUES (?,?,?)`, [
     eventName,
     eventId,
     image,
   ]);
+  return result.insertId;
 };
 
 export const insertEventButtons = async (

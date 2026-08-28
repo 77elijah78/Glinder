@@ -24,14 +24,14 @@ export function useDevices(roomId: string) {
     return [...deviceMap.values()];
   }, [deviceMap]);
 
-  const toggleDevice = async (buttonId: string, value: boolean) => {
+  const toggleDevice = useMemo(() => async (buttonId: string, value: boolean) => {
     socket.send(
       JSON.stringify({
         targetId: config.deviceTargetId,
         payload: value ? `$L=${buttonId}&A=10#` : `$L=${buttonId}&A=0#`,
       }),
     );
-  };
+  }, [socket]);
 
   const addDevice = async (
     buttonId: string,
@@ -41,7 +41,7 @@ export function useDevices(roomId: string) {
     option: string,
   ) => {
     try {
-      await insertButton(
+      const newId = await insertButton(
         buttonId,
         name,
         icon.toString(),
@@ -56,24 +56,23 @@ export function useDevices(roomId: string) {
           addDevice: `${buttonId}`,
         }),
       );
+      setDeviceMap((prev) => {
+        const newMap = new Map(prev);
+        newMap.set(newId, {
+          id: newId,
+          name: name,
+          icon: icon,
+          roomId: roomId,
+          roomName: roomName,
+          buttonId: buttonId,
+          state: false,
+          option: option,
+        });
+        return newMap;
+      });
     } catch (error) {
       console.error("Insert failed:", error);
     }
-    const updatedButtonsList = await getButtonsByRoom(roomId);
-    setDeviceMap((prev) => {
-      const newMap = new Map(prev);
-      newMap.set(updatedButtonsList.length, {
-        id: updatedButtonsList.length,
-        name: name,
-        icon: icon,
-        roomId: roomId,
-        roomName: roomName,
-        buttonId: buttonId,
-        state: false,
-        option: option,
-      });
-      return newMap;
-    });
   };
 
   const updateButton = async (
