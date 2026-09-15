@@ -1,3 +1,4 @@
+import React from "react";
 import { CustomRoomButtonProps } from "@/types/type";
 import { styles } from "@/theme/styles";
 import {
@@ -71,4 +72,4 @@ const CustomRoomButton = ({
   );
 };
 
-export default CustomRoomButton;
+export default React.memo(CustomRoomButton);

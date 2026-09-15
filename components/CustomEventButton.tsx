@@ -1,3 +1,4 @@
+import React from "react";
 import { EventButtonProps } from "@/types/type";
 import { styles as themeStyles } from "@/theme/styles";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
@@ -40,4 +41,4 @@ const localStyles = StyleSheet.create({
   },
 });
 
-export default CustomEventButton;
+export default React.memo(CustomEventButton);

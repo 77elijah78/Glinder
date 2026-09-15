@@ -1,3 +1,4 @@
+import React from "react";
 import { ButtonProps } from "@/types/type";
 import { colors } from "@/theme/colors";
 import { Text, TextStyle, TouchableOpacity, ViewStyle } from "react-native";
@@ -107,4 +108,4 @@ const CustomButton = ({
   </TouchableOpacity>
 );
 
-export default CustomButton;
+export default React.memo(CustomButton);

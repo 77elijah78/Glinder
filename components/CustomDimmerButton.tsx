@@ -1,9 +1,10 @@
+import React from "react";
 import { DimmerProps } from "@/types/type";
 import { colors } from "@/theme/colors";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import CustomDimmerSlider from "./CustomDimmerSlider";
 
-export const CustomDimmerButton = ({
+const CustomDimmerButtonBase = ({
   title,
   icon,
   onLongPress,
@@ -47,3 +48,5 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
   },
 });
+
+export const CustomDimmerButton = React.memo(CustomDimmerButtonBase);

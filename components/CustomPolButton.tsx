@@ -103,4 +103,4 @@ const PolButtonView = ({
     </View>
   );
 };
-export default PolButtonView;
+export default React.memo(PolButtonView);
