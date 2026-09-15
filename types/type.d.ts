@@ -113,6 +113,7 @@ export type Event = {
 export type LoginDetail = {
   passWord: string;
   phoneNumber: string;
+  clientId: string;
   token: string;
 };
 

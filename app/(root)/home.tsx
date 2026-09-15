@@ -7,9 +7,7 @@ import { icons, images } from "@/constants";
 import { deleteAllButtonsRoom, deleteRoom } from "@/database/deleteQueries";
 import {
   getButtonCountByRoom,
-  getLoginDetailClientId,
-  getLoginDetailPass,
-  getLoginDetailPhone,
+  getLoginDetails,
   getLoginToken,
   getRooms,
 } from "@/database/getQueries";
@@ -118,8 +116,8 @@ const Home = () => {
   const [clientId, setClientId] = useState<any>();
 
   const getClientId = async () => {
-    const clientId = await getLoginDetailClientId();
-    setClientId(clientId);
+    const loginDetails = await getLoginDetails();
+    setClientId(loginDetails?.clientId ?? null);
   };
 
   const setDeviceCount = async () => {
@@ -253,8 +251,9 @@ const Home = () => {
 
   const reConnectSocket = async () => {
     if (WebSocketService.getInstance().readyState === false) {
-      const phoneNumber = await getLoginDetailPhone();
-      const pass = await getLoginDetailPass();
+      const loginDetails = await getLoginDetails();
+      const phoneNumber = loginDetails?.phoneNumber ?? null;
+      const pass = loginDetails?.passWord ?? null;
 
       try {
         const response = await fetch(`${config.serverAddress}/api/login`, {

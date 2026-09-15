@@ -1,4 +1,4 @@
-import type { Button, Event, Room } from "@/types/type";
+import type { Button, Event, LoginDetail, Room } from "@/types/type";
 import { getDB } from "./connection";
 
 export const getEvents = async (): Promise<Event[]> => {
@@ -7,63 +7,31 @@ export const getEvents = async (): Promise<Event[]> => {
                                  FROM events`);
 };
 
-export const getEventOnButtons = async (eventId:number):Promise<{eventOnButtons:string}> => {
+export const getEventButtons = async (eventId: number): Promise<{
+  eventOnButtons: string;
+  eventOffButtons: string;
+}> => {
   const db = await getDB();
-  const result = (await db.getAllAsync<{eventOnButtons:string}>(
-    `SELECT eventOnButtons
-                                 FROM eventButtons
-                                 WHERE eventId = ?`,
+  const result = (await db.getAllAsync<{
+    eventOnButtons: string;
+    eventOffButtons: string;
+  }>(
+    `SELECT eventOnButtons, eventOffButtons
+         FROM eventButtons
+         WHERE eventId = ?`,
     [eventId],
   ))[0];
-  return result ?? { eventOnButtons: "" };
+  return result ?? { eventOnButtons: "", eventOffButtons: "" };
 };
 
-export const getEventOffButtons = async (eventId:number):Promise<{eventOffButtons:string}> => {
-  const db = await getDB();
-  const result = (await db.getAllAsync<{eventOffButtons:string}>(
-    `SELECT eventOffButtons
-                                 FROM eventButtons
-                                 WHERE eventId = ?`,
-    [eventId],
-  ))[0];
-  return result ?? { eventOffButtons: "" };
-};
-
-export const getLoginDetailPhone = async (): Promise<string | null> => {
+export const getLoginDetails = async (): Promise<LoginDetail | null> => {
   const db = await getDB();
   try {
-    const [result] = await db.getAllAsync<{ phoneNumber: string }>(`
-      SELECT phoneNumber FROM loginDetail LIMIT 1;
+    const [result] = await db.getAllAsync<LoginDetail>(`
+      SELECT phoneNumber, passWord, clientId, token FROM loginDetail LIMIT 1;
     `);
-
-    return result?.phoneNumber ?? null;
-  } catch (error) {
-    return null;
-  }
-};
-
-export const getLoginDetailClientId = async (): Promise<string | null> => {
-  const db = await getDB();
-  try {
-    const [result] = await db.getAllAsync<{ clientId: string }>(`
-      SELECT clientId FROM loginDetail LIMIT 1;
-    `);
-
-    return result?.clientId ?? null;
-  } catch (error) {
-    return null;
-  }
-};
-
-export const getLoginDetailPass = async (): Promise<string | null> => {
-  const db = await getDB();
-  try {
-    const [result] = await db.getAllAsync<{ passWord: string }>(`
-      SELECT passWord FROM loginDetail LIMIT 1;
-    `);
-
-    return result?.passWord ?? null;
-  } catch (error) {
+    return result ?? null;
+  } catch {
     return null;
   }
 };

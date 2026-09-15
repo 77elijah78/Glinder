@@ -1,10 +1,6 @@
 import { config } from "@/config";
 import { initDB } from "@/database/db";
-import {
-  getLoginDetailClientId,
-  getLoginDetailPass,
-  getLoginDetailPhone,
-} from "@/database/getQueries";
+import { getLoginDetails } from "@/database/getQueries";
 import { initializeSchema } from "@/database/schema";
 import WebSocketService from "@/services/SocketManager";
 import { Redirect, router } from "expo-router";
@@ -24,9 +20,10 @@ const Home = () => {
         await initDB();
         await initializeSchema();
 
-        const phoneNumber = await getLoginDetailPhone();
-        const pass = await getLoginDetailPass();
-        const clientId = await getLoginDetailClientId();
+        const loginDetails = await getLoginDetails();
+        const phoneNumber = loginDetails?.phoneNumber ?? null;
+        const pass = loginDetails?.passWord ?? null;
+        const clientId = loginDetails?.clientId ?? null;
 
         console.log("🧠 Loaded login detail:", phoneNumber, pass, clientId);
 

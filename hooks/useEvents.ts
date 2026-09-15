@@ -1,9 +1,5 @@
 import { deleteEvent, deleteEventButtons } from "@/database/deleteQueries";
-import {
-  getEventOffButtons,
-  getEventOnButtons,
-  getEvents,
-} from "@/database/getQueries";
+import { getEventButtons, getEvents } from "@/database/getQueries";
 import { config } from "@/config";
 import { insertEvent, insertEventButtons } from "@/database/insertQueries";
 import WebSocketService from "@/services/SocketManager";
@@ -68,12 +64,11 @@ export function useEvents() {
 
   const toggleEvent = async (eventId: number, delayTime: number) => {
     try {
-      const eventOnBu = await getEventOnButtons(eventId);
-      const eventOffBu = await getEventOffButtons(eventId);
-      if (eventOnBu && eventOffBu) {
+      const buttons = await getEventButtons(eventId);
+      if (buttons.eventOnButtons && buttons.eventOffButtons) {
         const socket = WebSocketService.getInstance();
-        const eventOn = JSON.parse(eventOnBu.eventOnButtons);
-        const eventOff = JSON.parse(eventOffBu.eventOffButtons);
+        const eventOn = JSON.parse(buttons.eventOnButtons);
+        const eventOff = JSON.parse(buttons.eventOffButtons);
 
         eventOn.forEach((eventGi: string, index: number) => {
           setTimeout(() => {

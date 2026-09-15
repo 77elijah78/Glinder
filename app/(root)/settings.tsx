@@ -3,7 +3,7 @@ import CustomHomeButton from "@/components/CustomHomeButton";
 import { styles } from "@/theme/styles";
 import { icons } from "@/constants";
 import { deleteLoginDetail } from "@/database/deleteQueries";
-import { getLoginDetailPhone } from "@/database/getQueries";
+import { getLoginDetails } from "@/database/getQueries";
 import WebSocketService from "@/services/SocketManager";
 import { router } from "expo-router";
 import { goBack } from "expo-router/build/global-state/routing";
@@ -29,7 +29,8 @@ const Settings = () => {
 
   const logOut = useCallback(async () => {
     try {
-      const phoneNumber = await getLoginDetailPhone();
+      const loginDetails = await getLoginDetails();
+      const phoneNumber = loginDetails?.phoneNumber ?? null;
       await deleteLoginDetail(phoneNumber);
       const socket = WebSocketService.getInstance();
       socket.disconnect();
