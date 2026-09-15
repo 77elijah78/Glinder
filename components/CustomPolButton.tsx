@@ -1,6 +1,6 @@
 import { ButtonProps } from "@/types/type";
 import { colors } from "@/theme/colors";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
   Image,
   Text,
@@ -21,17 +21,8 @@ const PolButtonView = ({
   ...props
 }: ButtonProps) => {
   const { height, width } = useWindowDimensions();
-  const [dimmer, setDimmer] = useState<boolean>(false);
+  const dimmer = mode === "Dimmer";
 
-  if (mode === "Dimmer") {
-    useEffect(() => {
-      setDimmer(true);
-    }, [true]);
-  } else {
-    useEffect(() => {
-      setDimmer(false);
-    }, [false]);
-  }
   return (
     <View
       style={[
