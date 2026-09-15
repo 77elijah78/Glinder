@@ -7,7 +7,7 @@ import { icons, images } from "@/constants";
 import { deleteAllButtonsRoom, deleteRoom } from "@/database/deleteQueries";
 import {
   getButtonCountByRoom,
-  getLoginDetails,
+  getLoginDetails as fetchLoginDetails,
   getLoginToken,
   getRooms,
 } from "@/database/getQueries";
@@ -116,7 +116,7 @@ const Home = () => {
   const [clientId, setClientId] = useState<any>();
 
   const getClientId = async () => {
-    const loginDetails = await getLoginDetails();
+    const loginDetails = await fetchLoginDetails();
     setClientId(loginDetails?.clientId ?? null);
   };
 
@@ -230,7 +230,6 @@ const Home = () => {
     name: string,
     id: string,
     image: string,
-    setRooms: (rooms: Room[]) => void,
   ) => {
     await insertRoom(id, name, image);
     setRooms((prev) => [...prev, { id, name, image }]);
@@ -246,7 +245,7 @@ const Home = () => {
 
   const reConnectSocket = async () => {
     if (WebSocketService.getInstance().readyState === false) {
-      const loginDetails = await getLoginDetails();
+      const loginDetails = await fetchLoginDetails();
       const phoneNumber = loginDetails?.phoneNumber ?? null;
       const pass = loginDetails?.passWord ?? null;
 
@@ -730,7 +729,6 @@ const Home = () => {
                     form.roomName,
                     form.devicesNumber,
                     image,
-                    setRooms,
                   );
                   closeBottomSheet();
                 }}

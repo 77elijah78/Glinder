@@ -181,7 +181,6 @@ export default function CustomDimmerSlider({
     [handleChange, triggerHaptic]
   );
 
-  const externalValue = progressFromStore ?? val ?? MAX_VALUE;
   const targetValue = useSharedValue(externalValue);
 
   useEffect(() => {
