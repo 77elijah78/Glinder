@@ -1,7 +1,7 @@
 import { DimmerProps } from "@/types/type";
 import { colors } from "@/theme/colors";
 import * as Haptics from "expo-haptics";
-import React, { useCallback, useEffect, useId, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useState } from "react";
 import {
   Image,
   LayoutChangeEvent,
@@ -126,7 +126,7 @@ export default function CustomDimmerSlider({
   progressFromStore,
 }: DimmerProps) {
   const gradientId = useId().replace(/:/g, "");
-  const isDragging = useRef(false);
+  const isDragging = useSharedValue(false);
   const [arcLayout, setArcLayout] = useState({ width: 0, height: 0 });
 
   // We want arcMetrics to always exist so that icon and arc show up
@@ -155,7 +155,7 @@ export default function CustomDimmerSlider({
 
   // Set dragging for haptics logic etc
   const setDragging = useCallback((dragging: boolean) => {
-    isDragging.current = dragging;
+    isDragging.value = dragging;
   }, []);
 
   const handleChange = useCallback(
@@ -181,15 +181,12 @@ export default function CustomDimmerSlider({
     [handleChange, triggerHaptic]
   );
 
+  const externalValue = progressFromStore ?? val ?? MAX_VALUE;
+  const targetValue = useSharedValue(externalValue);
+
   useEffect(() => {
-    if (isDragging.current) {
-      return;
-    }
-    progress.value = withSpring(
-      valueToProgress(progressFromStore ?? val ?? MAX_VALUE),
-      SPRING
-    );
-  }, [progressFromStore, val, progress]);
+    targetValue.value = externalValue;
+  }, [externalValue, targetValue]);
 
   useEffect(() => {
     // Keep arc metrics in sync after layout updates
@@ -200,6 +197,16 @@ export default function CustomDimmerSlider({
       arcLength.value = arcMetrics.arcLength;
     }
   }, [arcMetrics, arcRadius, arcCenterX, arcCenterY, arcLength]);
+
+  useAnimatedReaction(
+    () => targetValue.value,
+    (current) => {
+      "worklet";
+      if (!isDragging.value) {
+        progress.value = withSpring(valueToProgress(current), SPRING);
+      }
+    }
+  );
 
   useAnimatedReaction(
     () => progressToValue(progress.value),
