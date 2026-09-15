@@ -88,6 +88,35 @@ const Events = () => {
 
   const handleSheetChanges = useCallback((index: number) => {}, []);
 
+  const renderEventItem = useCallback(
+    ({ item }: { item: Event }) => {
+      return (
+        <View
+          style={{
+            flex: 1,
+            paddingHorizontal: width * 0.035,
+          }}
+        >
+          <CustomEventButton
+            title={item.name}
+            image={{ uri: item.image }}
+            onPress={() => {
+              toggleEvent(item.eventId, delayTime);
+            }}
+            onLongPress={() => {
+              try {
+                delEvent(item.eventId);
+              } catch (error) {
+                console.log(error);
+              }
+            }}
+          ></CustomEventButton>
+        </View>
+      );
+    },
+    [toggleEvent, delEvent, delayTime],
+  );
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <BottomSheetModalProvider>
@@ -143,31 +172,7 @@ const Events = () => {
                 }}
               />
             )}
-            renderItem={({ item }) => {
-              return (
-                <View
-                  style={{
-                    flex: 1,
-                    paddingHorizontal: width * 0.035,
-                  }}
-                >
-                  <CustomEventButton
-                    title={item.name}
-                    image={{ uri: item.image }}
-                    onPress={() => {
-                      toggleEvent(item.eventId, delayTime);
-                    }}
-                    onLongPress={() => {
-                      try {
-                        delEvent(item.eventId);
-                      } catch (error) {
-                        console.log(error);
-                      }
-                    }}
-                  ></CustomEventButton>
-                </View>
-              );
-            }}
+              renderItem={renderEventItem}
           />
           <CustomBottomSheetModal ref={bottomSheetRef}>
             <BottomSheetView

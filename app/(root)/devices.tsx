@@ -16,7 +16,7 @@ import {
   BottomSheetTextInput,
 } from "@gorhom/bottom-sheet";
 import { goBack } from "expo-router/build/global-state/routing";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Animated,
   Dimensions,
@@ -166,6 +166,77 @@ const Devices = ({ route }: { route: any }) => {
   const openBottomSheetB = () => bottomSheetRefB.current?.present();
   const closeBottomSheetA = () => bottomSheetRefA.current?.forceClose();
   const closeBottomSheetB = () => bottomSheetRefB.current?.forceClose();
+
+  const renderDeviceItem = useCallback(
+    ({ item }: { item: any }) => {
+      if (item.option == "Dimmer") {
+        return (
+          <View
+            style={{
+              alignItems: "center",
+              flex: 1,
+              justifyContent: "center",
+            }}
+          >
+            <CustomDimmerButton
+              title={item.name}
+              icon={item.icon}
+              onLongPress={() => {
+                setUpdatedName(item.name);
+                setUpdatedId(item.buttonId);
+                setItemId(item.id);
+                openBottomSheetB();
+              }}
+              onChange={(value) => {
+                dispatch(setDimmerValue({ id: item.buttonId, value }));
+                updateState(item.id, value);
+              }}
+              progressFromStore={dimmerValues[item.buttonId] ?? 10}
+              val={dimmerValues[item.buttonId] ?? 10}
+            />
+          </View>
+        );
+      } else {
+        return (
+          <View
+            style={{
+              flex: 1,
+              alignItems: "center",
+            }}
+          >
+            <PolButtonView
+              title={item.name}
+              icon={item.icon}
+              active={!item.state}
+              onLongPress={() => {
+                setUpdatedName(item.name);
+                setUpdatedId(item.buttonId);
+                setItemId(item.id);
+                openBottomSheetB();
+              }}
+              onPress={() => {
+                toggleDevice(item.buttonId, !item.state);
+              }}
+              onToggle={() => {
+                toggleDevice(item.buttonId, !item.state);
+              }}
+              mode={"Dimmer"}
+            />
+          </View>
+        );
+      }
+    },
+    [
+      dimmerValues,
+      dispatch,
+      setUpdatedName,
+      setUpdatedId,
+      setItemId,
+      openBottomSheetB,
+      updateState,
+      toggleDevice,
+    ],
+  );
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -411,66 +482,7 @@ const Devices = ({ route }: { route: any }) => {
               )}
               numColumns={2}
               keyExtractor={(item) => item.id.toString()}
-              renderItem={({ item }) => {
-                if (item.option == "Dimmer") {
-                  return (
-                    <View
-                      style={{
-                        alignItems: "center",
-                        flex: 1,
-                        justifyContent: "center",
-                      }}
-                    >
-                      <CustomDimmerButton
-                        title={item.name}
-                        icon={item.icon}
-                        onLongPress={() => {
-                          setUpdatedName(item.name);
-                          setUpdatedId(item.buttonId);
-                          setItemId(item.id);
-                          openBottomSheetB();
-                        }}
-                        onChange={(value) => {
-                          dispatch(
-                            setDimmerValue({ id: item.buttonId, value }),
-                          );
-                          updateState(item.id, value);
-                        }}
-                        progressFromStore={dimmerValues[item.buttonId] ?? 10}
-                        val={dimmerValues[item.buttonId] ?? 10}
-                      />
-                    </View>
-                  );
-                } else {
-                  return (
-                    <View
-                      style={{
-                        flex: 1,
-                        alignItems: "center",
-                      }}
-                    >
-                      <PolButtonView
-                        title={item.name}
-                        icon={item.icon}
-                        active={!item.state}
-                        onLongPress={() => {
-                          setUpdatedName(item.name);
-                          setUpdatedId(item.buttonId);
-                          setItemId(item.id);
-                          openBottomSheetB();
-                        }}
-                        onPress={() => {
-                          toggleDevice(item.buttonId, !item.state);
-                        }}
-                        onToggle={() => {
-                          toggleDevice(item.buttonId, !item.state);
-                        }}
-                        mode={"Dimmer"}
-                      />
-                    </View>
-                  );
-                }
-              }}
+              renderItem={renderDeviceItem}
             />
             <Modal transparent visible={visible} animationType="none">
               <TouchableOpacity
