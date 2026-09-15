@@ -35,6 +35,18 @@ import { useDispatch } from "react-redux";
 
 const { width, height } = Dimensions.get("window");
 
+const iconData = [
+  { key: "A/C", value: icons.ac },
+  { key: "Bulb", value: icons.bulb },
+  { key: "Chandelier", value: icons.chandelier },
+  { key: "Dimmer", value: icons.dimmer },
+];
+
+const optionData = [
+  { key: "Dimmer", value: "Dimmer" },
+  { key: "Momentry", value: "Momentry" },
+];
+
 const Devices = ({ route }: { route: any }) => {
   const socket = WebSocketService.getInstance();
   const dispatch = useDispatch();
@@ -70,18 +82,6 @@ const Devices = ({ route }: { route: any }) => {
     devicesId: "",
     icon: null,
   });
-
-  const iconData = [
-    { key: "A/C", value: icons.ac },
-    { key: "Bulb", value: icons.bulb },
-    { key: "Chandelier", value: icons.chandelier },
-    { key: "Dimmer", value: icons.dimmer },
-  ];
-
-  const optionData = [
-    { key: "Dimmer", value: "Dimmer" },
-    { key: "Momentry", value: "Momentry" },
-  ];
 
   const [selectedIcon, setSelectedIcon] = useState<ImageSourcePropType>(
     icons.bulb,

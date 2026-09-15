@@ -6,20 +6,20 @@ import { SafeAreaView } from "react-native-safe-area-context";
 const MIN_TEMP = 16;
 const MAX_TEMP = 30;
 
+const modeOptions = [
+  { key: "cool", label: "Cool" },
+  { key: "heat", label: "Heat" },
+  { key: "auto", label: "Auto" },
+  { key: "fan", label: "Fan" },
+];
+
+const fanLabels = ["Low", "Med", "High"];
+
 const Acs = () => {
   const [powerOn, setPowerOn] = useState(true);
   const [temp, setTemp] = useState(22);
   const [mode, setMode] = useState("cool"); // could be "cool", "heat", "auto", "fan"
   const [fanSpeed, setFanSpeed] = useState(2); // 1-low, 2-med, 3-high
-
-  const modeOptions = [
-    { key: "cool", label: "Cool" },
-    { key: "heat", label: "Heat" },
-    { key: "auto", label: "Auto" },
-    { key: "fan", label: "Fan" },
-  ];
-
-  const fanLabels = ["Low", "Med", "High"];
 
   const incTemp = () =>
     setTemp((t) => (t < MAX_TEMP ? t + 1 : t));
