@@ -10,9 +10,6 @@ import WebSocketService from "@/services/SocketManager";
 import type { Event } from "@/types/type";
 import { useMemo, useState } from "react";
 
-const delay = (ms: number) =>
-  new Promise((resolve) => setTimeout(resolve, ms));
-
 export function useEvents() {
   const [eventMap, setEventMap] = useState<Map<number, Event>>(new Map());
 
@@ -77,26 +74,28 @@ export function useEvents() {
         const socket = WebSocketService.getInstance();
         const eventOn = JSON.parse(eventOnBu.eventOnButtons);
         const eventOff = JSON.parse(eventOffBu.eventOffButtons);
-        for (const eventGi of eventOn) {
-          socket.send(
-            JSON.stringify({
-              targetId: config.eventTargetId,
-              payload: `$L=${eventGi}&A=10#`,
-            }),
-          );
-          console.log(eventGi);
-          await delay(delayTime);
-        }
-        for (const eventGi of eventOff) {
-          socket.send(
-            JSON.stringify({
-              targetId: config.eventTargetId,
-              payload: `$L=${eventGi}&A=0#`,
-            }),
-          );
-          console.log(eventGi, "off");
-          await delay(500);
-        }
+
+        eventOn.forEach((eventGi: string, index: number) => {
+          setTimeout(() => {
+            socket.send(
+              JSON.stringify({
+                targetId: config.eventTargetId,
+                payload: `$L=${eventGi}&A=10#`,
+              }),
+            );
+          }, delayTime * index);
+        });
+
+        eventOff.forEach((eventGi: string, index: number) => {
+          setTimeout(() => {
+            socket.send(
+              JSON.stringify({
+                targetId: config.eventTargetId,
+                payload: `$L=${eventGi}&A=0#`,
+              }),
+            );
+          }, delayTime * (eventOn.length + index));
+        });
       }
     } catch (error) {
       console.log(error);
