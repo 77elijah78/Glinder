@@ -10,6 +10,7 @@ import {
   getLoginDetailClientId,
   getLoginDetailPass,
   getLoginDetailPhone,
+  getLoginToken,
   getRooms,
 } from "@/database/getQueries";
 import { insertRoom } from "@/database/insertQueries";
@@ -137,7 +138,7 @@ const Home = () => {
 
   const getLoginDetails = async () => {
     try {
-      const token = await getLoginDetails();
+      const token = await getLoginToken();
     } catch (error) {}
   };
 
