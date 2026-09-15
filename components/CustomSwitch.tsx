@@ -28,7 +28,7 @@ const CustomSwitch = ({
   }, [onToggle, isActive]);
 
   useEffect(() => {
-    isActive.value = !active;
+    isActive.value = active;
   }, [active]);
 
   const thumbStyles = useAnimatedStyle(() => {
@@ -61,7 +61,7 @@ const CustomSwitch = ({
             ]}
           />
         </View>
-        <Text style={styles.text}>{active ? "OFF" : "ON"}</Text>
+        <Text style={styles.text}>{active ? "ON" : "OFF"}</Text>
       </View>
     </Pressable>
   );
