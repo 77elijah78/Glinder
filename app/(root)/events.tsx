@@ -134,7 +134,7 @@ const Events = () => {
             style={{
               marginTop: height * 0.03,
             }}
-            keyExtractor={(item) => item.name}
+            keyExtractor={(item) => item.id.toString()}
             numColumns={1}
             ItemSeparatorComponent={() => (
               <View
