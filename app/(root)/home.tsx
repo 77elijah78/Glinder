@@ -210,9 +210,7 @@ const Home = () => {
   const handleDeleteRoom = async (roomId: string) => {
     await deleteRoom(roomId);
     await deleteAllButtonsRoom(roomId);
-    const updatedRooms = await getRooms();
-    setRooms(updatedRooms);
-   
+    setRooms((prev) => prev.filter((room) => room.id !== roomId));
   };
 
   const { width, height } = useWindowDimensions();
@@ -235,10 +233,7 @@ const Home = () => {
     setRooms: (rooms: Room[]) => void,
   ) => {
     await insertRoom(id, name, image);
-    const updatedRooms = await getRooms();
-
-    setRooms(updatedRooms);
-    console.log(updatedRooms);
+    setRooms((prev) => [...prev, { id, name, image }]);
   };
 
   const snapPoints = useMemo(() => ["50%", "75%"], []);
