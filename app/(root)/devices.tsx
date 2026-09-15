@@ -400,7 +400,7 @@ const Devices = ({ route }: { route: any }) => {
                 height: "100%",
                 marginTop: height * 0.03,
               }}
-              extraData={deviceMap}
+              extraData={devices.length}
               data={devices}
               ItemSeparatorComponent={() => (
                 <View
