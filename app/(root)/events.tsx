@@ -83,8 +83,14 @@ const Events = () => {
 
   const bottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const openBottomSheet = () => bottomSheetRef.current?.present();
-  const closeBottomSheet = () => bottomSheetRef.current?.close();
+  const openBottomSheet = useCallback(
+    () => bottomSheetRef.current?.present(),
+    [],
+  );
+  const closeBottomSheet = useCallback(
+    () => bottomSheetRef.current?.close(),
+    [],
+  );
 
   const renderEventItem = useCallback(
     ({ item }: { item: Event }) => {
