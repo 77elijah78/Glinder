@@ -70,8 +70,8 @@ const Events = () => {
     eventId: "0",
   });
 
-  const [selectedOnButtons, setSelectedOnButtons] = useState<[]>([]);
-  const [selectedOffButtons, setSelectedOffButtons] = useState<[]>([]);
+  const [selectedOnButtons, setSelectedOnButtons] = useState<string[]>([]);
+  const [selectedOffButtons, setSelectedOffButtons] = useState<string[]>([]);
 
   useEffect(() => {
     const getAllButtons = async () => {
