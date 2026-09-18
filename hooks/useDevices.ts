@@ -8,7 +8,7 @@ import {
 } from "@/database/updateQueries";
 import WebSocketService from "@/services/SocketManager";
 import type { Button } from "@/types/type";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { ImageSourcePropType } from "react-native";
 
 export function useDevices(roomId: string) {
@@ -24,7 +24,7 @@ export function useDevices(roomId: string) {
     return [...deviceMap.values()];
   }, [deviceMap]);
 
-  const toggleDevice = useMemo(() => async (buttonId: string, value: boolean) => {
+  const toggleDevice = useCallback(async (buttonId: string, value: boolean) => {
     socket.send(
       JSON.stringify({
         targetId: config.deviceTargetId,
