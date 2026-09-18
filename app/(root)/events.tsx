@@ -115,6 +115,11 @@ const Events = () => {
     [toggleEvent, delEvent, delayTime],
   );
 
+  const renderSeparator = useCallback(
+    () => <View style={{ height: itemSpacing }} />,
+    [itemSpacing],
+  );
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <BottomSheetModalProvider>
@@ -163,13 +168,7 @@ const Events = () => {
             }}
             keyExtractor={(item) => item.id.toString()}
             numColumns={1}
-            ItemSeparatorComponent={() => (
-              <View
-                style={{
-                  height: itemSpacing,
-                }}
-              />
-            )}
+             ItemSeparatorComponent={renderSeparator}
               renderItem={renderEventItem}
           />
           <CustomBottomSheetModal ref={bottomSheetRef}>
