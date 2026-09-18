@@ -51,8 +51,8 @@ export function useEvents() {
   };
 
   const addPolsToEvents = async (
-    eventOnButtons: [],
-    eventOffButtons: [],
+    eventOnButtons: string[],
+    eventOffButtons: string[],
     eventId: number,
   ) => {
     try {

@@ -74,8 +74,8 @@ export const insertEvent = async (
 
 export const insertEventButtons = async (
   eventId: number,
-  eventOnButtons: [],
-  eventOffButtons: [],
+  eventOnButtons: string[],
+  eventOffButtons: string[],
 ) => {
   const db = await getDB();
   await db.runAsync(
