@@ -8,7 +8,6 @@ import { deleteAllButtonsRoom, deleteRoom } from "@/database/deleteQueries";
 import {
   getButtonCountByRoom,
   getLoginDetails as fetchLoginDetails,
-  getLoginToken,
   getRooms,
 } from "@/database/getQueries";
 import { insertRoom } from "@/database/insertQueries";
@@ -134,12 +133,6 @@ const Home = () => {
 
   const [time, setTime] = useState(new Date());
 
-  const getLoginDetails = async () => {
-    try {
-      const token = await getLoginToken();
-    } catch (error) {}
-  };
-
   const [image, setImage] = useState<string>("");
 
   const pickImage = async () => {
@@ -162,18 +155,15 @@ const Home = () => {
     }
   };
 
-  const [loaded, setLoaded] = useState(false);
-
   useEffect(() => {
-    if (!loaded) {
-      getLoginDetails().then(() => setLoaded(true));
-    }
-  }, [loaded]);
+    void fetchLoginDetails();
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
+
   const formattedTime = time.toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
