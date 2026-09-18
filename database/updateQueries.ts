@@ -54,13 +54,11 @@ export const updateButtonsFromStats = async (roomId: string, stats: { buttonId: 
 };
 
 
-export const updateEventButtons = async (eventOnButtons:[],eventOffButtons:[],eventId:number) => {
-  const db = getDB()
+export const updateEventButtons = async (eventOnButtons: [], eventOffButtons: [], eventId: number) => {
+  const db = await getDB();
   try {
-    (await db).runAsync(`UPDATE eventButtons SET eventOnButtons = ?,eventOffButtons = ? WHERE eventId = ?`,
-      JSON.stringify(eventOnButtons),
-      JSON.stringify(eventOffButtons),
-      eventId)
+     await db.runAsync(`UPDATE eventButtons SET eventOnButtons = ?,eventOffButtons = ? WHERE eventId = ?`,
+      [JSON.stringify(eventOnButtons), JSON.stringify(eventOffButtons), eventId])
   } catch (error) {
     console.log(error)
   }
