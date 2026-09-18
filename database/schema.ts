@@ -39,7 +39,8 @@ export const initializeSchema = async () => {
             TEXT,
             roomId
             TEXT,
-            roomName,
+            roomName
+            TEXT,
             FOREIGN
             KEY
         (
