@@ -86,8 +86,6 @@ const Events = () => {
   const openBottomSheet = () => bottomSheetRef.current?.present();
   const closeBottomSheet = () => bottomSheetRef.current?.close();
 
-  const handleSheetChanges = useCallback((index: number) => {}, []);
-
   const renderEventItem = useCallback(
     ({ item }: { item: Event }) => {
       return (
