@@ -75,7 +75,7 @@ const Home = () => {
     try {
       const res = await fetch("https://ipinfo.io/json", {
         headers: {
-          Authorization: "Bearer 2d7a671f026228",
+          Authorization: `Bearer ${config.ipinfoToken}`,
         },
       });
 
@@ -101,7 +101,7 @@ const Home = () => {
       if (data) {
         console.log(data);
         fetch(
-          `https://api.openweathermap.org/data/2.5/weather?q=${data.city}&units=metric&appid=e84b482d774301f9d1bf9b3706fa5f02`,
+          `https://api.openweathermap.org/data/2.5/weather?q=${data.city}&units=metric&appid=${config.weatherApiKey}`,
         )
           .then((response) => response.json())
           .then((data) => {
