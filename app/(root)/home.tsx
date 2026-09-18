@@ -291,6 +291,44 @@ const Home = () => {
 
   const [selectedIndex, setSelectedIndex] = useState<Number | null>(null);
 
+  const renderRoomItem = useCallback(
+    ({ item, index }: { item: Room; index: number }) => {
+      const isHovered = selectedIndex === index;
+      return (
+        <View
+          style={{
+            flex: 1,
+            alignItems: "center",
+          }}
+        >
+          <View>
+            <CustomRoomButton
+              title={item.name}
+              imageSource={{ uri: item.image }}
+              deviceTitle={buttonCounts[item.id] ?? 0}
+              style={[
+                styles.roomCard,
+                { borderColor: isHovered ? colors.accent.primary : colors.background.card },
+              ]}
+              onPress={() => {
+                navigation.navigate("Devices", {
+                  name: item.name,
+                  roomId: item.id,
+                });
+              }}
+              onLongPress={() => {
+                void handleDeleteRoom(item.id);
+              }}
+              onPressIn={() => setSelectedIndex(index)}
+              onPressOut={() => setSelectedIndex(null)}
+            />
+          </View>
+        </View>
+      );
+    },
+    [selectedIndex, buttonCounts, navigation],
+  );
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <BottomSheetModalProvider>
@@ -573,40 +611,7 @@ const Home = () => {
                 }}
               />
             )}
-            renderItem={({ item, index }) => {
-              const isHovered = selectedIndex === index;
-              return (
-                <View
-                  style={{
-                    flex: 1,
-                    alignItems: "center",
-                  }}
-                >
-                  <View>
-                    <CustomRoomButton
-                      title={item.name}
-                      imageSource={{ uri: item.image }}
-                      deviceTitle={buttonCounts[item.id] ?? 0}
-                      style={[
-                        styles.roomCard,
-                        { borderColor: isHovered ? colors.accent.primary : colors.background.card },
-                      ]}
-                      onPress={() => {
-                        navigation.navigate("Devices", {
-                          name: item.name,
-                          roomId: item.id,
-                        });
-                      }}
-                      onLongPress={() => {
-                        void handleDeleteRoom(item.id);
-                      }}
-                      onPressIn={() => setSelectedIndex(index)}
-                      onPressOut={() => setSelectedIndex(null)}
-                    />
-                  </View>
-                </View>
-              );
-            }}
+             renderItem={renderRoomItem}
           />
 
           <BottomSheetModal
