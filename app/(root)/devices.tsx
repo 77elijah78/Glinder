@@ -238,6 +238,10 @@ const Devices = ({ route }: { route: any }) => {
     ],
   );
 
+  const renderSeparator = useCallback(() => (
+    <View style={{ height: itemSpacing }} />
+  ), [itemSpacing]);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <PaperProvider>
@@ -471,16 +475,10 @@ const Devices = ({ route }: { route: any }) => {
                 height: "100%",
                 marginTop: height * 0.03,
               }}
-              extraData={devices.length}
-              data={devices}
-              ItemSeparatorComponent={() => (
-                <View
-                  style={{
-                    height: itemSpacing,
-                  }}
-                />
-              )}
-              numColumns={2}
+               extraData={devices.length}
+               data={devices}
+               ItemSeparatorComponent={renderSeparator}
+               numColumns={2}
               keyExtractor={(item) => item.id.toString()}
               renderItem={renderDeviceItem}
             />
