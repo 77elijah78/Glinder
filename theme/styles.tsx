@@ -1,6 +1,8 @@
-import { Colors } from "./colors";
+import { colors } from "./colors";
 
-export const colors = Colors;
+export { colors };
+
+const Colors = colors;
 
 export const styles = {
   mainContainer: {
