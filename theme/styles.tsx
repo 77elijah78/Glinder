@@ -478,6 +478,59 @@ export const styles = {
     backgroundColor: Colors.background.neutral,
     borderColor: Colors.accent.danger,
   } as const,
+  pinRow: {
+    flexDirection: "row" as const,
+    justifyContent: "space-around" as const,
+    width: "100%",
+    marginVertical: 16,
+  } as const,
+  pinDot: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    backgroundColor: Colors.background.dot,
+    borderWidth: 2,
+    borderColor: Colors.border.security,
+  } as const,
+  pinDotFilled: {
+    backgroundColor: Colors.accent.security,
+    borderColor: Colors.accent.active,
+  } as const,
+  dialPadContainer: {
+    width: "100%",
+    alignItems: "center" as const,
+    gap: 10,
+  } as const,
+  dialPadRow: {
+    flexDirection: "row" as const,
+    justifyContent: "center" as const,
+    gap: 10,
+  } as const,
+  dialPadButton: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: Colors.background.tempButton,
+    alignItems: "center" as const,
+    justifyContent: "center" as const,
+    elevation: 2,
+  } as const,
+  dialPadButtonInactive: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: Colors.background.card,
+  } as const,
+  deleteButton: {
+    backgroundColor: Colors.accent.danger,
+  } as const,
+  iconWrapper: {
+    alignItems: "center" as const,
+    marginVertical: 24,
+  } as const,
+  lockIcon: {
+    backgroundColor: Colors.accent.mode,
+  } as const,
   acsContainer: {
     width: "92%",
     alignItems: "center" as const,
