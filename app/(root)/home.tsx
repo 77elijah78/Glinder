@@ -197,11 +197,11 @@ const Home = () => {
     void loadData();
   }, []);
 
-  const handleDeleteRoom = async (roomId: string) => {
+  const handleDeleteRoom = useCallback(async (roomId: string) => {
     await deleteRoom(roomId);
     await deleteAllButtonsRoom(roomId);
     setRooms((prev) => prev.filter((room) => room.id !== roomId));
-  };
+  }, []);
 
   const { width, height } = useWindowDimensions();
 
