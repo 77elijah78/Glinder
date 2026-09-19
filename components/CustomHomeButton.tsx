@@ -4,7 +4,7 @@ import React from "react";
 import { Image, TouchableOpacity, ViewStyle } from "react-native";
 
 
-const CustomHomeButton = ({
+const CustomHomeButtonBase = ({
                               icon
                               , onPress
                               , className,
@@ -25,4 +25,4 @@ const CustomHomeButton = ({
 
     </TouchableOpacity>
 
-export default CustomHomeButton;
+export default React.memo(CustomHomeButtonBase);
