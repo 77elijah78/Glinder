@@ -80,14 +80,14 @@ export const getButtonState = async (
 };
 
 export const getButtonCountByRoom = async (roomId: string): Promise<number> => {
-  const db = await getDB();
-  const result = (await db.getFirstAsync(
-    `SELECT COUNT(*) as count
-         FROM buttons
-         WHERE roomId = ?`,
-    [roomId],
-  )) as ModCountResult | undefined;
-  return result?.count ?? 0;
+   const db = await getDB();
+   const result = (await db.getFirstAsync<{ count: number }>(
+     `SELECT COUNT(*) as count
+          FROM buttons
+          WHERE roomId = ?`,
+     [roomId],
+   )) as { count: number } | undefined;
+   return result?.count ?? 0;
 };
 
 export const getLoginToken = async (): Promise<string | null> => {

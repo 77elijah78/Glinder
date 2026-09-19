@@ -28,7 +28,7 @@ export interface ButtonHomeProps extends TouchableOpacityProps {
 
 export interface InputProps extends TouchableOpacityProps {
   label: string;
-  labelStyle?: React.CSSProperties;
+  labelStyle?: TextStyle;
   icon?: ImageSourcePropType;
   secureTextEntry?: boolean;
   containerStyle?: ViewStyle;

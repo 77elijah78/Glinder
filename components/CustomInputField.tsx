@@ -41,22 +41,23 @@ const InputField = ({
               labelStyle,
             ]}
           >{`${label}`}</Text>
-          <View
-            style={[
-              {
-                borderRadius: 10,
-                overflow: "hidden",
-                elevation: 3,
-                flexDirection: "row",
-                alignItems: "center",
-                backgroundColor: colors.background.input,
-                borderWidth: 2,
-                paddingHorizontal: 16,
-                borderColor: isFocused ? colors.border.focused : colors.border.unfocused,
-              },
-              containerStyle,
-            ]}
-          >
+           <View
+             style={[
+               {
+                 borderRadius: 10,
+                 overflow: "hidden",
+                 elevation: 3,
+                 flexDirection: "row",
+                 alignItems: "center",
+                 backgroundColor: colors.background.input,
+                 borderWidth: 2,
+                 paddingHorizontal: 16,
+                 borderColor: isFocused ? colors.border.focused : colors.border.unfocused,
+               },
+               containerStyle,
+             ]}
+           >
+
             {icon && (
               <Image
                 source={icon}
@@ -73,7 +74,7 @@ const InputField = ({
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
               placeholder={placeholder}
-              placeholderTextColor={colors.inputPlaceholder}
+              placeholderTextColor={colors.text.secondary}
               onChangeText={onChangeText}
               keyboardType={keyboardType}
               value={value}
