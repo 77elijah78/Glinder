@@ -101,9 +101,8 @@ const Devices = ({ route }: { route: any }) => {
 
   useEffect(() => {
     const handler = async (event: MessageEvent) => {
-      const message = typeof event.data === "string" ? event.data : "";
+       const message = typeof event.data === "string" ? event.data : "";
       let dataStr = message;
-      console.log(message);
 
       try {
         const maybeJson = JSON.parse(message);
