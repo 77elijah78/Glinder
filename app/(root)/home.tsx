@@ -215,14 +215,17 @@ const Home = () => {
   const navigation =
     useNavigation<StackNavigationProp<RootStackParamList, "Devices">>();
 
-  const addNewPage = async (
-    name: string,
-    id: string,
-    image: string,
-  ) => {
-    await insertRoom(id, name, image);
-    setRooms((prev) => [...prev, { id, name, image }]);
-  };
+  const addNewPage = useCallback(
+    async (
+      name: string,
+      id: string,
+      image: string,
+    ) => {
+      await insertRoom(id, name, image);
+      setRooms((prev) => [...prev, { id, name, image }]);
+    },
+    [],
+  );
 
   const snapPoints = useMemo(() => ["50%", "75%"], []);
   const bottomSheetRef = useRef<BottomSheetModal>(null);
