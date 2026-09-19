@@ -565,6 +565,40 @@ export const styles = {
     fontWeight: "bold" as const,
     letterSpacing: 1,
   } as const,
+  tempControl: {
+    flexDirection: "row" as const,
+    alignItems: "center" as const,
+    justifyContent: "center" as const,
+    marginVertical: 16,
+    gap: 12,
+  } as const,
+  tempDisplay: {
+    alignItems: "center" as const,
+    gap: 4,
+  } as const,
+  modeControl: {
+    marginVertical: 16,
+  } as const,
+  modeRow: {
+    flexDirection: "row" as const,
+    flexWrap: "wrap" as const,
+    gap: 8,
+    marginTop: 8,
+  } as const,
+  fanControl: {
+    marginVertical: 16,
+  } as const,
+  fanRow: {
+    flexDirection: "row" as const,
+    alignItems: "center" as const,
+    justifyContent: "center" as const,
+    gap: 12,
+    marginTop: 8,
+  } as const,
+  fanDisplay: {
+    minWidth: 56,
+    alignItems: "center" as const,
+  } as const,
   authBackButton: {
     backgroundColor: Colors.background.auth,
     width: 50,
