@@ -161,10 +161,10 @@ const Devices = ({ route }: { route: any }) => {
   const bottomSheetRefA = useRef<BottomSheetModal>(null);
   const bottomSheetRefB = useRef<BottomSheetModal>(null);
 
-  const openBottomSheetA = () => bottomSheetRefA.current?.present();
-  const openBottomSheetB = () => bottomSheetRefB.current?.present();
-  const closeBottomSheetA = () => bottomSheetRefA.current?.forceClose();
-  const closeBottomSheetB = () => bottomSheetRefB.current?.forceClose();
+  const openBottomSheetA = useCallback(() => bottomSheetRefA.current?.present(), []);
+  const openBottomSheetB = useCallback(() => bottomSheetRefB.current?.present(), []);
+  const closeBottomSheetA = useCallback(() => bottomSheetRefA.current?.forceClose(), []);
+  const closeBottomSheetB = useCallback(() => bottomSheetRefB.current?.forceClose(), []);
 
   const renderDeviceItem = useCallback(
     ({ item }: { item: any }) => {
