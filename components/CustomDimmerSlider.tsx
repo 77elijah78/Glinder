@@ -1,7 +1,7 @@
 import { DimmerProps } from "@/types/type";
 import { colors } from "@/theme/colors";
 import * as Haptics from "expo-haptics";
-import React, { useCallback, useEffect, useId, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Image,
   LayoutChangeEvent,
@@ -125,7 +125,7 @@ export default function CustomDimmerSlider({
   val,
   progressFromStore,
 }: DimmerProps) {
-  const gradientId = useId().replace(/:/g, "");
+  const gradientId = useRef(`dimmer-grad-${Math.random().toString(36).slice(2, 11)}`).current;
   const isDragging = useSharedValue(false);
   const [arcLayout, setArcLayout] = useState({ width: 0, height: 0 });
 
