@@ -138,6 +138,10 @@ export const styles = {
     left: "50%",
     transform: [{ translateX: -48 }],
   } as const,
+  optionsContainer: {
+    padding: 16,
+    gap: 12,
+  } as const,
   optionButton: {
     alignItems: "center" as const,
     justifyContent: "center" as const,
