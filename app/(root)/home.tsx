@@ -170,7 +170,6 @@ const Home = () => {
   });
 
   const [rooms, setRooms] = useState<Room[]>([]);
-  const [devices, setDevices] = useState();
 
   const [buttonCounts, setButtonCounts] = useState<Record<string, number>>({});
 
