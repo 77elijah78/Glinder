@@ -65,7 +65,7 @@ export default function CustomTabBar({
             onLongPress={onLongPress}
             style={[styles.tabButton, isFocused && styles.tabButtonFocused]}
           >
-            {getIconByRouteName(route.name, colors.tabIcon)}
+            {getIconByRouteName(route.name, colors.text.primary)}
             {isFocused &&
               (typeof label === "string" ? (
                 <Text style={styles.label}>{label}</Text>
