@@ -14,11 +14,11 @@ import Animated, { LinearTransition } from "react-native-reanimated";
 const AnimatedTouchableOpacity =
   Animated.createAnimatedComponent(TouchableOpacity);
 
-export default function CustomTabBar({
+const CustomTabBarBase = ({
   state,
   descriptors,
   navigation,
-}: BottomTabBarProps) {
+}: BottomTabBarProps) => {
   const { height } = useWindowDimensions();
 
   return (
@@ -78,6 +78,8 @@ export default function CustomTabBar({
     </View>
   );
 }
+
+export default React.memo(CustomTabBarBase);
 
 function getIconByRouteName(routeName: string, color: string) {
   const iconMap: Record<string, keyof typeof Ionicons.glyphMap> = {
