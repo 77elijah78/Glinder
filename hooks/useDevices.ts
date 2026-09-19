@@ -122,7 +122,6 @@ export function useDevices(roomId: string) {
 
   const getDimmerState = async (buttonId: number) => {
     const state = await getButtonState(buttonId);
-    console.log(state);
     return state;
   };
 
