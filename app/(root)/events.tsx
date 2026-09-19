@@ -111,7 +111,7 @@ const Events = () => {
               try {
                 delEvent(item.eventId);
               } catch (error) {
-                console.log(error);
+                console.error("Failed to delete event:", error);
               }
             }}
           ></CustomEventButton>
