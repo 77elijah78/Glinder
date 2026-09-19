@@ -181,6 +181,13 @@ export const styles = {
   scrim: {
     backgroundColor: Colors.overlay.scrim,
   } as const,
+  titleRow: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    alignItems: "center" as const,
+  } as const,
   pill: {
     backgroundColor: Colors.overlay.pillBg,
     borderWidth: 1,
