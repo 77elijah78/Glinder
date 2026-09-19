@@ -55,7 +55,7 @@ export const insertButton = async (
          VALUES (?, ?, ?, ?,?,?,?)`,
     [buttonId, name, icon, state, roomId, roomName, option],
   );
-  return result.insertId;
+  return result.lastInsertRowId;
 };
 
 export const insertEvent = async (
@@ -69,7 +69,7 @@ export const insertEvent = async (
     eventId,
     image,
   ]);
-  return result.insertId;
+  return result.lastInsertRowId;
 };
 
 export const insertEventButtons = async (
