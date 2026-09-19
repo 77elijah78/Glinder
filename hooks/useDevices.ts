@@ -120,11 +120,6 @@ export function useDevices(roomId: string) {
     });
   };
 
-  const getDimmerState = async (buttonId: number) => {
-    const state = await getButtonState(buttonId);
-    return state;
-  };
-
   return {
     deviceMap,
     devices,
@@ -134,6 +129,5 @@ export function useDevices(roomId: string) {
     updateButton,
     deleteButtonByRoom,
     updateState,
-    getDimmerState,
   };
 }
