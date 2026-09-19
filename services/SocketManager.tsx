@@ -28,7 +28,6 @@ class WebSocketService {
 
     this.socket.onopen = () => {
       this.startPing();
-      console.log("Connected");
       this.readyState = true;
       this.notifyReadyState();
     };
@@ -52,8 +51,6 @@ class WebSocketService {
     };
   }
 
-  private defaultMessageHandler = (event: MessageEvent) => {};
-
   public setOnMessage(handler: (event: MessageEvent) => void) {
     this.messageHandler = handler;
 
@@ -64,10 +61,9 @@ class WebSocketService {
     }
   }
 
-  send(data: any) {
+  send(data: string) {
     if (this.socket && this.socket.readyState === WebSocket.OPEN) {
       this.socket.send(data);
-    } else {
     }
   }
 
