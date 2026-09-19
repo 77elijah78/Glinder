@@ -227,8 +227,8 @@ const Home = () => {
   const snapPoints = useMemo(() => ["50%", "75%"], []);
   const bottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const openBottomSheet = () => bottomSheetRef.current?.present();
-  const closeBottomSheet = () => bottomSheetRef.current?.close();
+  const openBottomSheet = useCallback(() => bottomSheetRef.current?.present(), []);
+  const closeBottomSheet = useCallback(() => bottomSheetRef.current?.close(), []);
 
   const handleSheetChanges = useCallback((index: number) => {}, []);
 
