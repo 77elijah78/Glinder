@@ -6,7 +6,7 @@ import { icons, images } from "@/constants";
 import { getButtons } from "@/database/getQueries";
 import { useEvents } from "@/hooks/useEvents";
 import { colors, styles } from "@/theme/styles";
-import type { Button } from "@/types/type";
+import type { Button, Event } from "@/types/type";
 import {
   BottomSheetModal,
   BottomSheetModalProvider,
