@@ -207,6 +207,11 @@ const Home = () => {
   const screenHeight = Dimensions.get("window").height;
   const itemSpacing = screenHeight * 0.02;
 
+  const renderSeparator = useCallback(
+    () => <View style={{ height: itemSpacing }} />,
+    [itemSpacing],
+  );
+
   const [form, setForm] = useState({
     roomName: "",
     devicesNumber: "",
@@ -598,7 +603,7 @@ const Home = () => {
               />
             </View>
           </View>
-          <FlatList<Room>
+<FlatList<Room>
             style={{
               flex: 1,
             }}
@@ -606,14 +611,8 @@ const Home = () => {
             numColumns={2}
             keyExtractor={(item) => item.id}
             ListFooterComponent={<View style={{ height: 150 }} />}
-            ItemSeparatorComponent={() => (
-              <View
-                style={{
-                  height: itemSpacing,
-                }}
-              />
-            )}
-             renderItem={renderRoomItem}
+            ItemSeparatorComponent={renderSeparator}
+            renderItem={renderRoomItem}
           />
 
           <BottomSheetModal
