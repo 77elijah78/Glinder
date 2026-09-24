@@ -183,9 +183,13 @@ function CustomDimmerSlider({
 
   const targetValue = useSharedValue(externalValue);
 
-  useEffect(() => {
-    targetValue.value = externalValue;
-  }, [externalValue, targetValue]);
+  useAnimatedReaction(
+    () => externalValue,
+    (current) => {
+      "worklet";
+      targetValue.value = current;
+    },
+  );
 
   useEffect(() => {
     // Keep arc metrics in sync after layout updates
