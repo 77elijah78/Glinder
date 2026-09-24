@@ -67,7 +67,7 @@ const CustomSwitch = ({
   );
 };
 
-export default CustomSwitch;
+export default React.memo(CustomSwitch);
 
 const styles = StyleSheet.create({
   mainContainer: {

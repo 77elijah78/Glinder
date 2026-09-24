@@ -117,7 +117,7 @@ const computeArcMetrics = (width: number, height: number): ArcMetrics | null => 
   };
 };
 
-export default function CustomDimmerSlider({
+function CustomDimmerSlider({
   title,
   icon,
   onLongPress,
@@ -437,6 +437,8 @@ export default function CustomDimmerSlider({
     </View>
   );
 }
+
+export default React.memo(CustomDimmerSlider);
 
 const styles = StyleSheet.create({
   container: {
