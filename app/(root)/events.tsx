@@ -214,9 +214,10 @@ const Events = () => {
                 data={buttons}
                 placeholder="Select On Pols"
                 placeholderStyle={{ color: colors.text.secondary }}
-                onChange={(item: any) => {
-                  setSelectedOnButtons(item);
-                }}
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                onChange={((items: any) => {
+                  setSelectedOnButtons(items.map((b: Button) => b.buttonId));
+                }) as (value: string[]) => void}
                 style={styles.bottomSheetDropDown}
                 value={selectedOnButtons}
                 labelField={"name"}
@@ -263,9 +264,10 @@ const Events = () => {
                 data={buttons}
                 placeholder="Select Off Pols"
                 placeholderStyle={{ color: colors.text.secondary }}
-                onChange={(item: any) => {
-                  setSelectedOffButtons(item);
-                }}
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                onChange={((items: any) => {
+                  setSelectedOffButtons(items.map((b: Button) => b.buttonId));
+                }) as (value: string[]) => void}
                 style={styles.bottomSheetDropDown}
                 value={selectedOffButtons}
                 labelField={"name"}
