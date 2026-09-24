@@ -15,12 +15,12 @@ const settingsOptions = [
   {
     title: "User Settings",
     icon: icons.lock,
-    onPress: ()=>{},
+    onPress: () => {},
   },
   {
     title: "Device Connections",
     icon: icons.lock,
-    onPress: ()=>{},
+    onPress: () => {},
   },
 ];
 
