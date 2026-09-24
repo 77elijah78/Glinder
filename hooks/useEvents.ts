@@ -65,33 +65,38 @@ export function useEvents() {
   const toggleEvent = async (eventId: number, delayTime: number) => {
     try {
       const buttons = await getEventButtons(eventId);
-      if (buttons.eventOnButtons && buttons.eventOffButtons) {
-        const socket = WebSocketService.getInstance();
-        const eventOn = JSON.parse(buttons.eventOnButtons);
-        const eventOff = JSON.parse(buttons.eventOffButtons);
+      if (!buttons.eventOnButtons || !buttons.eventOffButtons) return;
 
-        eventOn.forEach((eventGi: string, index: number) => {
+      const socket = WebSocketService.getInstance();
+      const eventOn = JSON.parse(buttons.eventOnButtons);
+      const eventOff = JSON.parse(buttons.eventOffButtons);
+
+      const sendWithDelay = (payload: string, delay: number) =>
+        new Promise<void>((resolve) => {
           setTimeout(() => {
             socket.send(
               JSON.stringify({
                 targetId: config.eventTargetId,
-                payload: `$L=${eventGi}&A=10#`,
+                payload,
               }),
             );
-          }, delayTime * index);
+            resolve();
+          }, delay);
         });
 
-        eventOff.forEach((eventGi: string, index: number) => {
-          setTimeout(() => {
-            socket.send(
-              JSON.stringify({
-                targetId: config.eventTargetId,
-                payload: `$L=${eventGi}&A=0#`,
-              }),
-            );
-          }, delayTime * (eventOn.length + index));
-        });
-      }
+      const promises: Promise<void>[] = [];
+
+      eventOn.forEach((eventGi: string, index: number) => {
+        promises.push(sendWithDelay(`$L=${eventGi}&A=10#`, delayTime * index));
+      });
+
+      eventOff.forEach((eventGi: string, index: number) => {
+        promises.push(
+          sendWithDelay(`$L=${eventGi}&A=0#`, delayTime * (eventOn.length + index)),
+        );
+      });
+
+      await Promise.all(promises);
     } catch (error) {
       console.log(error);
     }
