@@ -16,7 +16,7 @@ import {
   BottomSheetTextInput,
 } from "@gorhom/bottom-sheet";
 import { goBack } from "expo-router/build/global-state/routing";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Animated,
   Dimensions,
@@ -85,6 +85,13 @@ const Devices = ({ route }: { route: any }) => {
 
   const [selectedIcon, setSelectedIcon] = useState<ImageSourcePropType>(
     icons.bulb,
+  );
+
+  const selectedIconLabel = useMemo(
+    () =>
+      iconData.find((item) => item.value === selectedIcon)?.key ??
+      "Select Icon",
+    [selectedIcon],
   );
 
   const translateY = useRef(new Animated.Value(500)).current;
@@ -280,12 +287,7 @@ const Devices = ({ route }: { route: any }) => {
               <View style={styles.bottomSheetDropDownContainer}>
                 <Dropdown
                   style={[styles.bottomSheetDropDown, { width: "45%" }]}
-                  placeholder={
-                    selectedIcon
-                      ? iconData.find((item) => item.value === selectedIcon)
-                          ?.key
-                      : "Select Icon"
-                  }
+                  placeholder={selectedIconLabel}
                   containerStyle={{
                     borderRadius: 15,
                   }}
@@ -391,12 +393,7 @@ const Devices = ({ route }: { route: any }) => {
                   containerStyle={{
                     borderRadius: 15,
                   }}
-                  placeholder={
-                    selectedIcon
-                      ? iconData.find((item) => item.value === selectedIcon)
-                          ?.key
-                      : "Select Icon"
-                  }
+                  placeholder={selectedIconLabel}
                   data={iconData}
                   onChange={(item: any) => {
                     setSelectedIcon(item.value);
