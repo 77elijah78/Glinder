@@ -168,6 +168,20 @@ const Devices = ({ route }: { route: any }) => {
   const bottomSheetRefA = useRef<BottomSheetModal>(null);
   const bottomSheetRefB = useRef<BottomSheetModal>(null);
 
+  const handleIconChange = useCallback(
+    (item: { value: ImageSourcePropType }) => {
+      setSelectedIcon(item.value);
+    },
+    [],
+  );
+
+  const handleOptionChange = useCallback(
+    (item: { value: string }) => {
+      setOptions(item.value);
+    },
+    [],
+  );
+
   const openBottomSheetA = useCallback(() => bottomSheetRefA.current?.present(), []);
   const openBottomSheetB = useCallback(() => bottomSheetRefB.current?.present(), []);
   const closeBottomSheetA = useCallback(() => bottomSheetRefA.current?.forceClose(), []);
@@ -292,9 +306,7 @@ const Devices = ({ route }: { route: any }) => {
                     borderRadius: 15,
                   }}
                   data={iconData}
-                  onChange={(item: any) => {
-                    setSelectedIcon(item.value);
-                  }}
+                  onChange={handleIconChange}
                   labelField={"key"}
                   valueField={"value"}
                 />
@@ -308,9 +320,7 @@ const Devices = ({ route }: { route: any }) => {
                     borderRadius: 15,
                   }}
                   data={optionData}
-                  onChange={(item: any) => {
-                    setOptions(item.value);
-                  }}
+                  onChange={handleOptionChange}
                   labelField={"key"}
                   valueField={"value"}
                 />
@@ -395,9 +405,7 @@ const Devices = ({ route }: { route: any }) => {
                   }}
                   placeholder={selectedIconLabel}
                   data={iconData}
-                  onChange={(item: any) => {
-                    setSelectedIcon(item.value);
-                  }}
+                  onChange={handleIconChange}
                   labelField={"key"}
                   valueField={"value"}
                 />
@@ -412,9 +420,7 @@ const Devices = ({ route }: { route: any }) => {
                     options ? `Selected: ${options}` : "Select option"
                   }
                   data={optionData}
-                  onChange={(item: any) => {
-                    setOptions(item.value);
-                  }}
+                  onChange={handleOptionChange}
                   labelField={"key"}
                   valueField={"value"}
                 />
