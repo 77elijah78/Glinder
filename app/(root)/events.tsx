@@ -160,6 +160,8 @@ const Events = () => {
     [itemSpacing],
   );
 
+  const keyExtractor = useCallback((item: { id: number }) => item.id.toString(), []);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <BottomSheetModalProvider>
@@ -201,12 +203,12 @@ const Events = () => {
               }}
             />
           </View>
-          <FlatList
+<FlatList
             data={events}
             style={{
               marginTop: height * 0.03,
             }}
-            keyExtractor={(item) => item.id.toString()}
+            keyExtractor={keyExtractor}
             numColumns={1}
              ItemSeparatorComponent={renderSeparator}
               renderItem={renderEventItem}
