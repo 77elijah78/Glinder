@@ -6,9 +6,9 @@ import { colors, styles } from "@/theme/styles";
 import { icons, images } from "@/constants";
 import { deleteAllButtonsRoom, deleteRoom } from "@/database/deleteQueries";
 import {
-  getButtonCountByRoom,
   getLoginDetails as fetchLoginDetails,
   getRooms,
+  getRoomsWithButtonCounts,
 } from "@/database/getQueries";
 import { insertRoom } from "@/database/insertQueries";
 import WebSocketService from "@/services/SocketManager";
@@ -175,26 +175,19 @@ const Home = () => {
 
   useFocusEffect(
     useCallback(() => {
-      const loadCounts = async () => {
+      const loadData = async () => {
+        const roomsWithCounts = await getRoomsWithButtonCounts();
+        setRooms(roomsWithCounts);
         const counts: Record<string, number> = {};
-        for (const room of rooms) {
-          counts[room.id] = await getButtonCountByRoom(room.id);
+        for (const room of roomsWithCounts) {
+          counts[room.id] = room.buttonCount;
         }
         setButtonCounts(counts);
       };
 
-      void loadCounts();
-    }, [rooms]),
+      void loadData();
+    }, []),
   );
-
-  useEffect(() => {
-    const loadData = async () => {
-      const roomData = await getRooms();
-      setRooms(roomData);
-    };
-
-    void loadData();
-  }, []);
 
   const handleDeleteRoom = useCallback(async (roomId: string) => {
     await deleteRoom(roomId);

@@ -48,7 +48,19 @@ export const getSignUpDetail = async (phoneNumber: string) => {
 export const getRooms = async (): Promise<Room[]> => {
   const db = await getDB();
   return await db.getAllAsync(`SELECT *
-                                 FROM rooms`);
+                                  FROM rooms`);
+};
+
+export const getRoomsWithButtonCounts = async (): Promise<
+  (Room & { buttonCount: number })[]
+> => {
+  const db = await getDB();
+  return await db.getAllAsync(`
+    SELECT r.*, COUNT(b.id) as buttonCount
+    FROM rooms r
+    LEFT JOIN buttons b ON r.id = b.roomId
+    GROUP BY r.id
+  `);
 };
 
 export const getButtonsByRoom = async (roomId: string): Promise<Button[]> => {
