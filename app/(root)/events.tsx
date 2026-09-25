@@ -73,6 +73,30 @@ const Events = () => {
   const [selectedOnButtons, setSelectedOnButtons] = useState<string[]>([]);
   const [selectedOffButtons, setSelectedOffButtons] = useState<string[]>([]);
 
+  const renderMultiSelectItem = useCallback(
+    (item: Button) => (
+      <View
+        style={{
+          flexDirection: "row",
+          borderRadius: 15,
+        }}
+      >
+        <Text style={{ width: "30%" }}> {item.name} </Text>
+        <Text
+          style={{
+            width: "60%",
+            fontSize: 14,
+            color: colors.text.inverse,
+          }}
+        >
+          Room : {item.roomName}
+        </Text>
+        <Image source={item.icon} style={{ height: 20, width: 20 }} />
+      </View>
+    ),
+    [],
+  );
+
   useEffect(() => {
     const getAllButtons = async () => {
       const load = await getButtons();
@@ -235,29 +259,7 @@ const Events = () => {
                   marginVertical: 5,
                   flexDirection: "row",
                 }}
-                renderItem={(item) => (
-                  <View
-                    style={{
-                      flexDirection: "row",
-                      borderRadius: 15,
-                    }}
-                  >
-                    <Text style={{ width: "30%" }}> {item.name} </Text>
-                    <Text
-                      style={{
-                        width: "60%",
-                        fontSize: 14,
-                        color: colors.text.inverse,
-                      }}
-                    >
-                      Room : {item.roomName}
-                    </Text>
-                    <Image
-                      source={item.icon}
-                      style={{ height: 20, width: 20 }}
-                    />
-                  </View>
-                )}
+                renderItem={renderMultiSelectItem}
               />
 
               <MultiSelect
@@ -285,29 +287,7 @@ const Events = () => {
                   marginVertical: 5,
                   flexDirection: "row",
                 }}
-                renderItem={(item) => (
-                  <View
-                    style={{
-                      flexDirection: "row",
-                      borderRadius: 15,
-                    }}
-                  >
-                    <Text style={{ width: "30%" }}> {item.name} </Text>
-                    <Text
-                      style={{
-                        width: "60%",
-                        fontSize: 14,
-                        color: colors.text.inverse,
-                      }}
-                    >
-                      Room : {item.roomName}
-                    </Text>
-                    <Image
-                      source={item.icon}
-                      style={{ height: 20, width: 20 }}
-                    />
-                  </View>
-                )}
+                renderItem={renderMultiSelectItem}
               />
               <BottomSheetTextInput
                 style={styles.bottomSheetTextInput}
