@@ -116,6 +116,24 @@ const Events = () => {
     [],
   );
 
+  const handleEventPress = useCallback(
+    (eventId: number) => {
+      toggleEvent(eventId, delayTime);
+    },
+    [toggleEvent, delayTime],
+  );
+
+  const handleEventLongPress = useCallback(
+    (eventId: number) => {
+      try {
+        delEvent(eventId);
+      } catch (error) {
+        console.error("Failed to delete event:", error);
+      }
+    },
+    [delEvent],
+  );
+
   const renderEventItem = useCallback(
     ({ item }: { item: Event }) => {
       return (
@@ -128,21 +146,13 @@ const Events = () => {
           <CustomEventButton
             title={item.name}
             image={{ uri: item.image }}
-            onPress={() => {
-              toggleEvent(item.eventId, delayTime);
-            }}
-            onLongPress={() => {
-              try {
-                delEvent(item.eventId);
-              } catch (error) {
-                console.error("Failed to delete event:", error);
-              }
-            }}
+            onPress={() => handleEventPress(item.eventId)}
+            onLongPress={() => handleEventLongPress(item.eventId)}
           ></CustomEventButton>
         </View>
       );
     },
-    [toggleEvent, delEvent, delayTime],
+    [handleEventPress, handleEventLongPress],
   );
 
   const renderSeparator = useCallback(
