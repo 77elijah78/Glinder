@@ -262,6 +262,8 @@ const Devices = ({ route }: { route: any }) => {
     <View style={{ height: itemSpacing }} />
   ), [itemSpacing]);
 
+  const keyExtractor = useCallback((item: { id: number }) => item.id.toString(), []);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <PaperProvider>
@@ -472,7 +474,7 @@ const Devices = ({ route }: { route: any }) => {
               />
             </View>
 
-            <FlatList
+<FlatList
               style={{
                 height: "100%",
                 marginTop: height * 0.03,
@@ -481,7 +483,7 @@ const Devices = ({ route }: { route: any }) => {
                data={devices}
                ItemSeparatorComponent={renderSeparator}
                numColumns={2}
-              keyExtractor={(item) => item.id.toString()}
+              keyExtractor={keyExtractor}
               renderItem={renderDeviceItem}
             />
             <Modal transparent visible={visible} animationType="none">
