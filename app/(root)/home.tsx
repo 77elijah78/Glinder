@@ -205,6 +205,8 @@ const Home = () => {
     [itemSpacing],
   );
 
+  const keyExtractor = useCallback((item: { id: string }) => item.id, []);
+
   const [form, setForm] = useState({
     roomName: "",
     devicesNumber: "",
@@ -602,7 +604,7 @@ const Home = () => {
             }}
             data={rooms}
             numColumns={2}
-            keyExtractor={(item) => item.id}
+            keyExtractor={keyExtractor}
             ListFooterComponent={<View style={{ height: 150 }} />}
             ItemSeparatorComponent={renderSeparator}
             renderItem={renderRoomItem}
