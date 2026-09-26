@@ -1,5 +1,5 @@
 import { colors, styles } from "@/theme/styles";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -21,15 +21,15 @@ const Acs = () => {
   const [mode, setMode] = useState("cool"); // could be "cool", "heat", "auto", "fan"
   const [fanSpeed, setFanSpeed] = useState(2); // 1-low, 2-med, 3-high
 
-  const incTemp = () =>
-    setTemp((t) => (t < MAX_TEMP ? t + 1 : t));
-  const decTemp = () =>
-    setTemp((t) => (t > MIN_TEMP ? t - 1 : t));
+  const incTemp = useCallback(() =>
+    setTemp((t) => (t < MAX_TEMP ? t + 1 : t)), []);
+  const decTemp = useCallback(() =>
+    setTemp((t) => (t > MIN_TEMP ? t - 1 : t)), []);
 
-  const incFan = () =>
-    setFanSpeed((s) => (s < 3 ? s + 1 : 3));
-  const decFan = () =>
-    setFanSpeed((s) => (s > 1 ? s - 1 : 1));
+  const incFan = useCallback(() =>
+    setFanSpeed((s) => (s < 3 ? s + 1 : 3)), []);
+  const decFan = useCallback(() =>
+    setFanSpeed((s) => (s > 1 ? s - 1 : 1)), []);
 
   return (
     <SafeAreaView style={styles.authSafeArea}>
