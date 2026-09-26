@@ -235,7 +235,7 @@ const Home = () => {
 
   const handleSheetChanges = useCallback((index: number) => {}, []);
 
-  const reConnectSocket = async () => {
+  const reConnectSocket = useCallback(async () => {
     if (WebSocketService.getInstance().readyState === false) {
       const loginDetails = await fetchLoginDetails();
       const phoneNumber = loginDetails?.phoneNumber ?? null;
@@ -261,7 +261,7 @@ const Home = () => {
         console.error("Error:", error);
       }
     }
-  };
+  }, [fetchLoginDetails]);
 
   const [visible, setVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState({
