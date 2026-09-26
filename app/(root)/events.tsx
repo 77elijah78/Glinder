@@ -97,13 +97,14 @@ const Events = () => {
     [],
   );
 
-  useEffect(() => {
-    const getAllButtons = async () => {
-      const load = await getButtons();
-      setButtons(load);
-    };
-    void getAllButtons();
+  const loadButtons = useCallback(async () => {
+    const load = await getButtons();
+    setButtons(load);
   }, []);
+
+  useEffect(() => {
+    void loadButtons();
+  }, [loadButtons]);
 
   const bottomSheetRef = useRef<BottomSheetModal>(null);
 
