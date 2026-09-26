@@ -104,11 +104,11 @@ const Devices = ({ route }: { route: any }) => {
         useNativeDriver: true,
       }).start();
     }
-  }, [showAddModal]);
+}, [showAddModal]);
 
-  useEffect(() => {
-    const handler = async (event: MessageEvent) => {
-       const message = typeof event.data === "string" ? event.data : "";
+  const handleSocketMessage = useCallback(
+    async (event: MessageEvent) => {
+      const message = typeof event.data === "string" ? event.data : "";
       let dataStr = message;
 
       try {
@@ -127,14 +127,17 @@ const Devices = ({ route }: { route: any }) => {
       const action = Number(aPart.split("#")[0]);
 
       updateState(char, action);
-    };
+    },
+    [socket, updateState],
+  );
 
-    socket.setOnMessage(handler);
+  useEffect(() => {
+    socket.setOnMessage(handleSocketMessage);
 
     return () => {
       socket.setOnMessage(() => {});
     };
-  }, [socket, updateState]);
+  }, [socket, handleSocketMessage]);
 
   const [visible, setVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState({
