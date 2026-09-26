@@ -2,7 +2,7 @@ import CustomHomeButton from "@/components/CustomHomeButton";
 import { styles } from "@/theme/styles";
 import { icons } from "@/constants";
 import { goBack } from "expo-router/build/global-state/routing";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { Text, TouchableOpacity, useWindowDimensions, Vibration, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -23,29 +23,31 @@ const Security = () => {
   const [value, setValue] = useState("");
 
   // Vibrate and handle dial press
-  const handlePress = (digit: string) => {
+    const handlePress = useCallback((digit: string) => {
     Vibration.vibrate(VIBRATION_DURATION);
     if (digit === "delete") {
       setValue((prev) => prev.slice(0, -1));
     } else if (digit && value.length < PIN_LENGTH) {
       setValue((prev) => prev + digit);
     }
-  };
+  }, [value.length]);
 
-  // PIN Dots representation
-  const renderPinDots = () => (
-    <View style={styles.pinRow}>
-      {[...Array(PIN_LENGTH)].map((_, idx) => (
-        <View
-          key={idx}
-          style={[styles.pinDot, value.length > idx && styles.pinDotFilled]}
-        />
-      ))}
-    </View>
+  const renderPinDots = useCallback(
+    () => (
+      <View style={styles.pinRow}>
+        {[...Array(PIN_LENGTH)].map((_, idx) => (
+          <View
+            key={idx}
+            style={[styles.pinDot, value.length > idx && styles.pinDotFilled]}
+          />
+        ))}
+      </View>
+    ),
+    [value.length],
   );
 
-  // Custom Keypad (3x3 + 4th row: 0, delete positioned as per instructions)
-  const renderDialPad = () => (
+  const renderDialPad = useCallback(
+    () => (
     <View style={styles.dialPadContainer}>
       {/* Standard 3 rows of 3 buttons each */}
       {dialPadRows.map((row, rowIdx) => (
@@ -95,7 +97,7 @@ const Security = () => {
         </TouchableOpacity>
       </View>
     </View>
-  );
+  ), [value.length, handlePress]);
 
   return (
     <SafeAreaView style={styles.authSafeArea}>
