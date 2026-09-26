@@ -33,92 +33,104 @@ export function useDevices(roomId: string) {
     );
   }, [socket]);
 
-  const addDevice = async (
-    buttonId: string,
-    name: string,
-    icon: ImageSourcePropType,
-    roomName: string,
-    option: string,
-  ) => {
-    try {
-      const newId = await insertButton(
-        buttonId,
+const addDevice = useCallback(
+    async (
+      buttonId: string,
+      name: string,
+      icon: ImageSourcePropType,
+      roomName: string,
+      option: string,
+    ) => {
+      try {
+        const newId = await insertButton(
+          buttonId,
+          name,
+          icon.toString(),
+          roomId,
+          roomName,
+          0,
+          option,
+        );
+        socket.send(
+          JSON.stringify({
+            targetId: config.deviceTargetId,
+            addDevice: `${buttonId}`,
+          }),
+        );
+        setDeviceMap((prev) => {
+          const newMap = new Map(prev);
+          newMap.set(newId, {
+            id: newId,
+            name: name,
+            icon: icon,
+            roomId: roomId,
+            roomName: roomName,
+            buttonId: buttonId,
+            state: false,
+            option: option,
+          });
+          return newMap;
+        });
+      } catch (error) {
+        console.error("Insert failed:", error);
+      }
+    },
+    [socket, roomId],
+  );
+
+  const updateButton = useCallback(
+    async (
+      itemId: number,
+      name: string,
+      icon: ImageSourcePropType,
+      buttonId: string,
+      option: string,
+    ) => {
+      await updateButtonByRoom(
+        itemId,
         name,
         icon.toString(),
-        roomId,
-        roomName,
-        0,
         option,
-      );
-      socket.send(
-        JSON.stringify({
-          targetId: config.deviceTargetId,
-          addDevice: `${buttonId}`,
-        }),
+        roomId,
+        buttonId,
       );
       setDeviceMap((prev) => {
         const newMap = new Map(prev);
-        newMap.set(newId, {
-          id: newId,
-          name: name,
-          icon: icon,
-          roomId: roomId,
-          roomName: roomName,
-          buttonId: buttonId,
-          state: false,
-          option: option,
-        });
+
+        const button = newMap.get(itemId);
+        if (!button) return prev;
+        newMap.set(itemId, { ...button, name: name, icon: icon, option: option });
         return newMap;
       });
-    } catch (error) {
-      console.error("Insert failed:", error);
-    }
-  };
+    },
+    [roomId],
+  );
 
-  const updateButton = async (
-    itemId: number,
-    name: string,
-    icon: ImageSourcePropType,
-    buttonId: string,
-    option: string,
-  ) => {
-    await updateButtonByRoom(
-      itemId,
-      name,
-      icon.toString(),
-      option,
-      roomId,
-      buttonId,
-    );
-    setDeviceMap((prev) => {
-      const newMap = new Map(prev);
+  const deleteButtonByRoom = useCallback(
+    async (itemId: number) => {
+      await deleteButton(itemId, roomId);
+      setDeviceMap((prev) => {
+        const newMap = new Map(prev);
+        newMap.delete(itemId);
+        return newMap;
+      });
+    },
+    [roomId],
+  );
 
-      const button = newMap.get(itemId);
-      if (!button) return prev;
-      newMap.set(itemId, { ...button, name: name, icon: icon, option: option });
-      return newMap;
-    });
-  };
-
-  const deleteButtonByRoom = async (itemId: number) => {
-    await deleteButton(itemId, roomId);
-    setDeviceMap((prev) => {
-      const newMap = new Map(prev);
-      newMap.delete(itemId);
-      return newMap;
-    });
-  };
-
-  const updateState = async (buttonId: number, state: number) => {
-    await updateButtonState(buttonId, roomId, state);
-    setDeviceMap((prev) => {
-      const newMap = new Map(prev);
-      const button = newMap.get(buttonId);
-      if (!button) return prev;
-      newMap.set(buttonId, { ...button, state: state });
-      return newMap;
-    });
-  };
+  const updateState = useCallback(
+    async (buttonId: number, state: number) => {
+      await updateButtonState(buttonId, roomId, state);
+      setDeviceMap((prev) => {
+        const newMap = new Map(prev);
+        const button = newMap.get(buttonId);
+        if (!button) return prev;
+        newMap.set(buttonId, { ...button, state: state });
+        return newMap;
+      });
+    },
+    [roomId],
+  );
 
   return {
     deviceMap,
