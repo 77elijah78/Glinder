@@ -187,6 +187,30 @@ const Devices = ({ route }: { route: any }) => {
   const closeBottomSheetA = useCallback(() => bottomSheetRefA.current?.forceClose(), []);
   const closeBottomSheetB = useCallback(() => bottomSheetRefB.current?.forceClose(), []);
 
+  const handleSaveButton = useCallback(() => {
+    updateButton(
+      itemId,
+      updatedName,
+      selectedIcon,
+      updatedId,
+      options,
+    );
+    closeBottomSheetB();
+  }, [
+    itemId,
+    updatedName,
+    selectedIcon,
+    updatedId,
+    options,
+    updateButton,
+    closeBottomSheetB,
+  ]);
+
+  const handleDeleteButton = useCallback(() => {
+    deleteButtonByRoom(itemId);
+    closeBottomSheetB();
+  }, [itemId, deleteButtonByRoom, closeBottomSheetB]);
+
   const renderDeviceItem = useCallback(
     ({ item }: { item: any }) => {
       if (item.option == "Dimmer") {
@@ -335,16 +359,7 @@ const Devices = ({ route }: { route: any }) => {
                     { backgroundColor: colors.accent.primary, borderColor: colors.accent.primary },
                   ]}
                   title={"Save"}
-                  onPress={() => {
-                    updateButton(
-                      itemId,
-                      updatedName,
-                      selectedIcon,
-                      updatedId,
-                      options,
-                    );
-                    closeBottomSheetB();
-                  }}
+                  onPress={handleSaveButton}
                   active={false}
                   mode={""}
                 />
@@ -353,10 +368,7 @@ const Devices = ({ route }: { route: any }) => {
                   style={styles.bottomSheetButton}
                   textVariant="danger"
                   title={"Delete"}
-                  onPress={() => {
-                    deleteButtonByRoom(itemId);
-                    closeBottomSheetB();
-                  }}
+                  onPress={handleDeleteButton}
                   active={false}
                   mode={""}
                 />
