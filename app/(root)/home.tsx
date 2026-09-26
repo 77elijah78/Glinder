@@ -288,8 +288,8 @@ const Home = () => {
     return () => clearTimeout(timer);
   }, [visible]);
 
-  const showAlert = () => setVisible(true);
-  const hideAlert = () => setVisible(false);
+  const showAlert = useCallback(() => setVisible(true), []);
+  const hideAlert = useCallback(() => setVisible(false), []);
 
   const [selectedIndex, setSelectedIndex] = useState<Number | null>(null);
 
