@@ -163,6 +163,25 @@ const Events = () => {
 
   const keyExtractor = useCallback((item: { id: number }) => item.id.toString(), []);
 
+  const handleAddEvent = useCallback(() => {
+    addEvent(eventN.name, Number(eventN.eventId), image);
+    addPolsToEvents(
+      selectedOnButtons,
+      selectedOffButtons,
+      Number(eventN.eventId),
+    );
+    closeBottomSheet();
+  }, [
+    eventN.name,
+    eventN.eventId,
+    image,
+    selectedOnButtons,
+    selectedOffButtons,
+    addEvent,
+    addPolsToEvents,
+    closeBottomSheet,
+  ]);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <BottomSheetModalProvider>
@@ -347,15 +366,7 @@ const Events = () => {
                     width: "100%",
                   },
                 ]}
-                onPress={() => {
-                  addEvent(eventN.name, Number(eventN.eventId), image);
-                  addPolsToEvents(
-                    selectedOnButtons,
-                    selectedOffButtons,
-                    Number(eventN.eventId),
-                  );
-                  closeBottomSheet();
-                }}
+                onPress={handleAddEvent}
               />
             </BottomSheetView>
           </CustomBottomSheetModal>
