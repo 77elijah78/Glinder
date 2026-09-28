@@ -135,7 +135,7 @@ const Home = () => {
 
   const [image, setImage] = useState<string>("");
 
-  const pickImage = async () => {
+  const pickImage = useCallback(async () => {
     const permissionResult =
       await ImagePicker.requestMediaLibraryPermissionsAsync();
 
@@ -153,7 +153,7 @@ const Home = () => {
     if (!result.canceled) {
       setImage(result.assets[0].uri);
     }
-  };
+  }, []);
 
   useEffect(() => {
     void fetchLoginDetails();
