@@ -214,6 +214,14 @@ return () => clearTimeout(timer);
     closeBottomSheetB();
   }, [itemId, deleteButtonByRoom, closeBottomSheetB]);
 
+  const handleNameChange = useCallback((value: string) => {
+    setForm((prev) => ({ ...prev, name: value }));
+  }, []);
+
+  const handleIdChange = useCallback((value: string) => {
+    setForm((prev) => ({ ...prev, devicesId: value }));
+  }, []);
+
   const renderDeviceItem = useCallback(
     ({ item }: { item: any }) => {
       if (item.option == "Dimmer") {
@@ -385,9 +393,7 @@ return () => clearTimeout(timer);
                 style={styles.bottomSheetTextInput}
                 placeholder="Name"
                 placeholderTextColor={colors.text.inverse}
-                onChangeText={(value: any) => {
-                  setForm({ ...form, name: value });
-                }}
+                onChangeText={handleNameChange}
               />
 
               <Text style={styles.bottomSheetTitle}>Pol Id :</Text>
@@ -397,9 +403,7 @@ return () => clearTimeout(timer);
                 placeholder="Id"
                 placeholderTextColor={colors.text.inverse}
                 keyboardType="numeric"
-                onChangeText={(value: any) => {
-                  setForm({ ...form, devicesId: value });
-                }}
+                onChangeText={handleIdChange}
               />
 
               <View
