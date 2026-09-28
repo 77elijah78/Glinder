@@ -162,11 +162,11 @@ const Devices = ({ route }: { route: any }) => {
       }).start(() => setVisible(false));
     }, 3000);
 
-    return () => clearTimeout(timer);
+return () => clearTimeout(timer);
   }, [visible]);
 
-  const showAlert = () => setVisible(true);
-  const hideAlert = () => setVisible(false);
+  const showAlert = useCallback(() => setVisible(true), []);
+  const hideAlert = useCallback(() => setVisible(false), []);
 
   const bottomSheetRefA = useRef<BottomSheetModal>(null);
   const bottomSheetRefB = useRef<BottomSheetModal>(null);
