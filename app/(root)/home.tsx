@@ -173,20 +173,20 @@ const Home = () => {
 
   const [buttonCounts, setButtonCounts] = useState<Record<string, number>>({});
 
+  const loadRoomsWithCounts = useCallback(async () => {
+      const roomsWithCounts = await getRoomsWithButtonCounts();
+      setRooms(roomsWithCounts);
+      const counts: Record<string, number> = {};
+      for (const room of roomsWithCounts) {
+        counts[room.id] = room.buttonCount;
+      }
+      setButtonCounts(counts);
+    }, []);
+
   useFocusEffect(
     useCallback(() => {
-      const loadData = async () => {
-        const roomsWithCounts = await getRoomsWithButtonCounts();
-        setRooms(roomsWithCounts);
-        const counts: Record<string, number> = {};
-        for (const room of roomsWithCounts) {
-          counts[room.id] = room.buttonCount;
-        }
-        setButtonCounts(counts);
-      };
-
-      void loadData();
-    }, []),
+      void loadRoomsWithCounts();
+    }, [loadRoomsWithCounts]),
   );
 
   const handleDeleteRoom = useCallback(async (roomId: string) => {
