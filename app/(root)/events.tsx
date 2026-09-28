@@ -182,6 +182,18 @@ const Events = () => {
     closeBottomSheet,
   ]);
 
+  const handleEventNameChange = useCallback((value: string) => {
+    setEventN((prev) => ({ ...prev, name: value }));
+  }, []);
+
+  const handleEventIdChange = useCallback((value: string) => {
+    setEventN((prev) => ({ ...prev, eventId: value }));
+  }, []);
+
+  const handleDelayTimeChange = useCallback((value: string) => {
+    setDelayTime(Number(value));
+  }, []);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <BottomSheetModalProvider>
@@ -245,24 +257,14 @@ const Events = () => {
               <BottomSheetTextInput
               placeholderTextColor={colors.text.secondary}
                 style={styles.bottomSheetTextInput}
-                onChangeText={(value) => {
-                  setEventN({
-                    ...eventN,
-                    name: value,
-                  });
-                }}
+               onChangeText={handleEventNameChange}
                 placeholder="Name"
               />
               <Text style={styles.bottomSheetTitle}>Event ID: </Text>
               <BottomSheetTextInput
               placeholderTextColor={colors.text.secondary}
                 style={styles.bottomSheetTextInput}
-                onChangeText={(value) => {
-                  setEventN({
-                    ...eventN,
-                    eventId: value,
-                  });
-                }}
+                onChangeText={handleEventIdChange}
                 keyboardType="number-pad"
                 placeholder="Event ID"
               />
@@ -326,9 +328,7 @@ const Events = () => {
                 placeholder="Change Delay"
                 keyboardType="numeric"
                 placeholderTextColor={colors.text.secondary}
-                onChange={(value) => {
-                  setDelayTime(Number(value));
-                }}
+                onChangeText={handleDelayTimeChange}
               ></BottomSheetTextInput>
               <Text style={[styles.bottomSheetTitle, { fontSize: 12 }]}>
                 bitween 500 to 2000{" "}
