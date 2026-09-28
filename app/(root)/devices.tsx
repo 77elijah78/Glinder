@@ -190,6 +190,16 @@ return () => clearTimeout(timer);
   const closeBottomSheetA = useCallback(() => bottomSheetRefA.current?.forceClose(), []);
   const closeBottomSheetB = useCallback(() => bottomSheetRefB.current?.forceClose(), []);
 
+  const prepareItemForEdit = useCallback((item: {
+    name: string;
+    buttonId: string;
+    id: number;
+  }) => {
+    setUpdatedName(item.name);
+    setUpdatedId(item.buttonId);
+    setItemId(item.id);
+  }, []);
+
   const handleSaveButton = useCallback(() => {
     updateButton(
       itemId,
@@ -237,9 +247,7 @@ return () => clearTimeout(timer);
               title={item.name}
               icon={item.icon}
               onLongPress={() => {
-                setUpdatedName(item.name);
-                setUpdatedId(item.buttonId);
-                setItemId(item.id);
+                prepareItemForEdit(item);
                 openBottomSheetB();
               }}
               onChange={(value) => {
@@ -264,9 +272,7 @@ return () => clearTimeout(timer);
               icon={item.icon}
               active={!item.state}
               onLongPress={() => {
-                setUpdatedName(item.name);
-                setUpdatedId(item.buttonId);
-                setItemId(item.id);
+                prepareItemForEdit(item);
                 openBottomSheetB();
               }}
               onPress={() => {
@@ -284,9 +290,7 @@ return () => clearTimeout(timer);
     [
       dimmerValues,
       dispatch,
-      setUpdatedName,
-      setUpdatedId,
-      setItemId,
+      prepareItemForEdit,
       openBottomSheetB,
       updateState,
       toggleDevice,
